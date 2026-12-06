@@ -15,10 +15,24 @@
       .node{fill:url(#node);stroke:#35536e;stroke-width:1.5}
       .line{fill:none;stroke:#48cbdc;stroke-width:2;opacity:.78;marker-end:url(#arrow)}
       .dash{stroke-dasharray:7 8}
-      .packet{fill:#a5f7ff;stroke:#45d7e8;stroke-width:2;filter:url(#glow)}
+      .packet{fill:#a5f7ff;stroke:#45d7e8;stroke-width:2;filter:url(#glow);offset-anchor:center;offset-rotate:0deg}
+      .packet-in-1{offset-path:path("M 286 356 H 410");animation:travel-in 2.8s linear infinite}
+      .packet-in-2{offset-path:path("M 286 356 H 410");animation:travel-in 2.8s -0.9s linear infinite}
+      .packet-in-3{offset-path:path("M 286 356 H 410");animation:travel-in 2.8s -1.8s linear infinite}
+      .packet-out-1{offset-path:path("M 750 356 H 810 V 288 H 874");animation:travel-out 3.2s -0.5s linear infinite}
+      .packet-out-2{offset-path:path("M 750 356 H 810 V 356 H 874");animation:travel-out 3.2s -1.6s linear infinite}
+      .packet-out-3{offset-path:path("M 750 356 H 810 V 424 H 874");animation:travel-out 3.2s -2.6s linear infinite}
+      .packet-return{fill:#61dfb0;stroke:#61dfb0;filter:url(#glow);offset-anchor:center;offset-rotate:0deg}
+      .packet-return-1{offset-path:path("M 1124 288 H 1170 V 356 H 1190");animation:travel-return 2.7s -1.2s linear infinite}
+      .packet-return-2{offset-path:path("M 1124 356 H 1190");animation:travel-return 2.7s -2.1s linear infinite}
+      .line.flow-dash{stroke-dasharray:8 10;animation:flow 1.2s linear infinite}
       .pulse{fill:none;stroke:#61dfb0;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite}
       @keyframes pulse{0%{opacity:.8;transform:scale(.65)}100%{opacity:0;transform:scale(2.8)}}
-      @media(prefers-reduced-motion:reduce){.pulse{animation:none;opacity:.25}}
+      @keyframes travel-in{from{offset-distance:0%}to{offset-distance:100%}}
+      @keyframes travel-out{from{offset-distance:0%}to{offset-distance:100%}}
+      @keyframes travel-return{from{offset-distance:0%}to{offset-distance:100%}}
+      @keyframes flow{to{stroke-dashoffset:-36}}
+      @media(prefers-reduced-motion:reduce){.pulse,.packet-in-1,.packet-in-2,.packet-in-3,.packet-out-1,.packet-out-2,.packet-out-3,.packet-return-1,.packet-return-2,.line.flow-dash{animation:none}.pulse{opacity:.25}}
     </style>
   </defs>
   <rect width="1440" height="820" rx="24" fill="url(#bg)"/>
@@ -37,7 +51,7 @@
   <text x="191" y="391" text-anchor="middle" class="muted" font-size="13">Incoming requests</text>
   <text x="191" y="412" text-anchor="middle" class="mono cyan" font-size="10">RATE · SPIKES</text>
 
-  <path d="M286 356H410" class="line"/>
+  <path d="M286 356H410" class="line flow-dash"/>
   <rect x="410" y="260" width="340" height="192" rx="16" fill="#142743" stroke="#5b8cff" stroke-width="2"/>
   <rect x="438" y="284" width="284" height="30" rx="8" fill="#1b3658"/>
   <text x="580" y="304" text-anchor="middle" class="mono blue" font-size="11">DETERMINISTIC SIMULATION ENGINE</text>
@@ -46,36 +60,20 @@
   <rect x="438" y="397" width="284" height="34" rx="8" fill="#0d1b2d" stroke="#35536e"/>
   <text x="580" y="419" text-anchor="middle" class="mono cyan" font-size="11">VIRTUAL CLOCK · REQUEST STATE</text>
 
-  <path d="M750 356H810V288H874" class="line"/>
-  <path d="M810 356H874" class="line"/>
-  <path d="M810 356V424H874" class="line"/>
+  <path d="M750 356H810V288H874" class="line flow-dash"/>
+  <path d="M810 356H874" class="line flow-dash"/>
+  <path d="M810 356V424H874" class="line flow-dash"/>
 
-  <!-- Moving request packets: staggered so routing is readable at a glance. -->
+  <!-- CSS motion paths keep request packets moving in modern SVG viewers. -->
   <g aria-label="Animated request packets">
-    <circle r="6" class="packet">
-      <animateMotion dur="2.8s" repeatCount="indefinite" path="M286 356H410"/>
-    </circle>
-    <circle r="5" class="packet" opacity=".85">
-      <animateMotion dur="2.8s" begin="-0.9s" repeatCount="indefinite" path="M286 356H410"/>
-    </circle>
-    <circle r="5" class="packet" opacity=".7">
-      <animateMotion dur="2.8s" begin="-1.8s" repeatCount="indefinite" path="M286 356H410"/>
-    </circle>
-    <circle r="6" class="packet">
-      <animateMotion dur="3.2s" begin="-0.5s" repeatCount="indefinite" path="M750 356H810V288H874"/>
-    </circle>
-    <circle r="6" class="packet">
-      <animateMotion dur="3.2s" begin="-1.6s" repeatCount="indefinite" path="M750 356H810V356H874"/>
-    </circle>
-    <circle r="6" class="packet">
-      <animateMotion dur="3.2s" begin="-2.6s" repeatCount="indefinite" path="M750 356H810V424H874"/>
-    </circle>
-    <circle r="5" fill="#61dfb0" filter="url(#glow)">
-      <animateMotion dur="2.7s" begin="-1.2s" repeatCount="indefinite" path="M1124 288H1170V356H1190"/>
-    </circle>
-    <circle r="5" fill="#61dfb0" filter="url(#glow)">
-      <animateMotion dur="2.7s" begin="-2.1s" repeatCount="indefinite" path="M1124 356H1190"/>
-    </circle>
+    <circle r="6" class="packet packet-in-1"/>
+    <circle r="5" class="packet packet-in-2" opacity=".85"/>
+    <circle r="5" class="packet packet-in-3" opacity=".7"/>
+    <circle r="6" class="packet packet-out-1"/>
+    <circle r="6" class="packet packet-out-2"/>
+    <circle r="6" class="packet packet-out-3"/>
+    <circle r="5" class="packet-return packet-return-1"/>
+    <circle r="5" class="packet-return packet-return-2"/>
   </g>
 
   <rect x="874" y="254" width="250" height="68" rx="12" class="node"/>
