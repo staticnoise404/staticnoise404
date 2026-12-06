@@ -119,6 +119,24 @@ Finds **unused Azure resources** (orphaned disks, public IPs, NICs) and removes 
 
 </td>
 </tr>
+<tr>
+<td valign="top">
+
+#### ⚖️ [PacketFlow — Load Balancer Lab](https://github.com/staticnoise404/load-balancer-lab)
+An interactive, browser-local system design lab for exploring **load-balancing algorithms**, request lifecycles and backend failure scenarios. Experiment with Round Robin, Least Connections, Weighted Round Robin, Random and IP Hash; change traffic and backend conditions, then inspect the resulting behaviour.
+
+`JavaScript` `Simulation Engine` `Load Balancing` `Request Queues` `Failure Testing`
+
+<p align="center">
+  <a href="https://staticnoise404.github.io/load-balancer-lab/">
+    <img src="assets/packetflow-architecture.svg" alt="PacketFlow architecture: client traffic through a deterministic load balancer simulation engine to a configurable backend pool, with experiments and live metrics" width="100%"/>
+  </a>
+</p>
+
+<p align="center"><strong><a href="https://staticnoise404.github.io/load-balancer-lab/">OPEN THE LIVE LAB →</a></strong></p>
+
+</td>
+</tr>
 </table>
 
 ---
