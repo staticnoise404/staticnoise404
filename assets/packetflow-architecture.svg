@@ -15,6 +15,10 @@
       .node{fill:url(#node);stroke:#35536e;stroke-width:1.5}
       .line{fill:none;stroke:#48cbdc;stroke-width:2;opacity:.78;marker-end:url(#arrow)}
       .dash{stroke-dasharray:7 8}
+      .packet{fill:#a5f7ff;stroke:#45d7e8;stroke-width:2;filter:url(#glow)}
+      .pulse{fill:none;stroke:#61dfb0;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite}
+      @keyframes pulse{0%{opacity:.8;transform:scale(.65)}100%{opacity:0;transform:scale(2.8)}}
+      @media(prefers-reduced-motion:reduce){.pulse{animation:none;opacity:.25}}
     </style>
   </defs>
   <rect width="1440" height="820" rx="24" fill="url(#bg)"/>
@@ -46,12 +50,42 @@
   <path d="M810 356H874" class="line"/>
   <path d="M810 356V424H874" class="line"/>
 
+  <!-- Moving request packets: staggered so routing is readable at a glance. -->
+  <g aria-label="Animated request packets">
+    <circle r="6" class="packet">
+      <animateMotion dur="2.8s" repeatCount="indefinite" path="M286 356H410"/>
+    </circle>
+    <circle r="5" class="packet" opacity=".85">
+      <animateMotion dur="2.8s" begin="-0.9s" repeatCount="indefinite" path="M286 356H410"/>
+    </circle>
+    <circle r="5" class="packet" opacity=".7">
+      <animateMotion dur="2.8s" begin="-1.8s" repeatCount="indefinite" path="M286 356H410"/>
+    </circle>
+    <circle r="6" class="packet">
+      <animateMotion dur="3.2s" begin="-0.5s" repeatCount="indefinite" path="M750 356H810V288H874"/>
+    </circle>
+    <circle r="6" class="packet">
+      <animateMotion dur="3.2s" begin="-1.6s" repeatCount="indefinite" path="M750 356H810V356H874"/>
+    </circle>
+    <circle r="6" class="packet">
+      <animateMotion dur="3.2s" begin="-2.6s" repeatCount="indefinite" path="M750 356H810V424H874"/>
+    </circle>
+    <circle r="5" fill="#61dfb0" filter="url(#glow)">
+      <animateMotion dur="2.7s" begin="-1.2s" repeatCount="indefinite" path="M1124 288H1170V356H1190"/>
+    </circle>
+    <circle r="5" fill="#61dfb0" filter="url(#glow)">
+      <animateMotion dur="2.7s" begin="-2.1s" repeatCount="indefinite" path="M1124 356H1190"/>
+    </circle>
+  </g>
+
   <rect x="874" y="254" width="250" height="68" rx="12" class="node"/>
   <circle cx="900" cy="288" r="7" fill="#61dfb0" filter="url(#glow)"/>
+  <circle cx="900" cy="288" r="10" class="pulse"/>
   <text x="920" y="283" font-size="16" font-weight="700">Backend 01</text>
   <text x="920" y="304" class="muted" font-size="12">Healthy · capacity · latency</text>
   <rect x="874" y="322" width="250" height="68" rx="12" class="node"/>
   <circle cx="900" cy="356" r="7" fill="#61dfb0"/>
+  <circle cx="900" cy="356" r="10" class="pulse" style="animation-delay:.8s"/>
   <text x="920" y="351" font-size="16" font-weight="700">Backend 02</text>
   <text x="920" y="372" class="muted" font-size="12">Healthy · capacity · latency</text>
   <rect x="874" y="390" width="250" height="68" rx="12" class="node"/>
