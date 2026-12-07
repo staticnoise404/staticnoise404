@@ -89,9 +89,11 @@ Every change is code-reviewed, tested, scanned and approved before it touches Az
 <td valign="top">
 
 #### 🛡️ [Sentinel Grid](https://github.com/staticnoise404/sentinel-grid) &nbsp; ![In Progress](https://img.shields.io/badge/status-in_progress-f0ad4e?style=flat-square)
-Secure Azure network infrastructure, automated with Terraform. The architecture uses **hub-spoke networking**, Linux and Windows VMs, **Azure Firewall**, **Private Endpoints**, **WAF**, monitoring and governance.
+Secure Azure network infrastructure, being built with Terraform. The Azure network foundation is now taking shape: **VNETGRID (10.0.0.0/16)**, eight dedicated subnets, subnet-level NSGs with least-privilege rules, remote state storage, and the first route table.
 
-`Terraform` `Azure` `Hub-Spoke` `Azure Firewall` `Private Endpoints` `WAF`
+**Current milestone:** network foundation established; route-table association and custom routes are next. The live Terraform implementation is still in the local workspace and will be published as it is validated.
+
+`Terraform` `Azure` `VNet` `8 Subnets` `NSGs` `Route Tables` `Remote State`
 
 <p align="center">
   <img src="assets/architecture.svg" alt="Sentinel Grid architecture: hub-spoke network with Application Gateway WAF, Azure Firewall, Bastion, private VMs, Private Endpoint to Key Vault, monitoring and policy" width="100%"/>
