@@ -1,0 +1,302 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 3130" role="img" aria-labelledby="title desc">
+<title id="title">How the internet delivers your order — a networking story (v2)</title>
+<desc id="desc">An animated, plain-language explanation of DNS, IP addresses, ports, TLS, routers, firewalls, load balancers with health checks, and servers, using an online pizza order as the example. Includes a troubleshooting table with one command per stage.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#111c2b"/></linearGradient>
+  <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="#6b8399" stroke-width="1.5"/></marker>
+  <marker id="arrowB" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="#58a6ff" stroke-width="1.8"/></marker>
+  <marker id="arrowG" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="#3fb950" stroke-width="1.8"/></marker>
+</defs>
+<style>
+  /* Colours are set with classes: a CSS "text{fill}" rule would override fill attributes. */
+  text{font-family:Arial,Helvetica,sans-serif;fill:#e6edf3}
+  .m{fill:#b4bfcc}.g{fill:#3fb950}.b{fill:#79c0ff}.a{fill:#e3b341}.r{fill:#ff7b72}.p{fill:#d2a8ff}.dim{fill:#8b98a8}
+  .mono{font-family:Consolas,Menlo,"Courier New",monospace;fill:#7ee787}
+  .term{font-size:22px;font-weight:700}
+  .card{fill:#161f2b;stroke:#303d4d;stroke-width:2}
+  .node{fill:#172536;stroke:#42617f;stroke-width:2}
+  .pill{fill:#0f1b2a;stroke:#2b3a4d;stroke-width:1.5}
+  .row{fill:#0f1b2a}
+  .lane{fill:none;stroke:#4b6a88;stroke-width:4;stroke-linecap:round;stroke-dasharray:9 12}
+  .tick{fill:none;stroke:#2b3a4d;stroke-width:2}
+
+  /* ONE 28s timeline drives everything: packet, node highlights, narration. */
+  .packet{filter:url(#glow);animation:go 28s linear infinite}
+  .back{filter:url(#glow);opacity:0;animation:back 28s linear infinite}
+  .nd{animation:hl 28s linear infinite}
+  .d1{animation-delay:2.24s}.d2{animation-delay:4.48s}.d3{animation-delay:6.72s}.d4{animation-delay:8.96s}.d5{animation-delay:11.2s}
+  .ph{animation:hlp 28s linear infinite}
+  .sv{animation:hl16 28s linear infinite 13.44s}
+  .tx{opacity:0;animation:tx8 28s linear infinite}
+  .e1{animation-delay:2.24s}.e2{animation-delay:4.48s}.e3{animation-delay:6.72s}.e4{animation-delay:8.96s}.e5{animation-delay:11.2s}.e6{animation-delay:13.44s}.e7{animation-delay:15.68s}
+  .e8{animation:tx26 28s linear infinite 17.92s}
+  .e9{animation:tx10 28s linear infinite 25.2s}
+
+  @keyframes go{
+    0%{transform:translate(0,0);opacity:0}1%{transform:translate(0,0);opacity:1}6%{transform:translate(0,0)}
+    9%,14%{transform:translate(160px,0)}17%,22%{transform:translate(320px,0)}
+    25%,30%{transform:translate(480px,0)}33%,38%{transform:translate(640px,0)}
+    41%,46%{transform:translate(800px,0)}49%,54%{transform:translate(960px,0);opacity:1}
+    56%,100%{transform:translate(960px,0);opacity:0}}
+  @keyframes back{
+    0%,63%{transform:translate(0,0);opacity:0}64%{transform:translate(0,0);opacity:1}
+    88%{transform:translate(-960px,0);opacity:1}90%,100%{transform:translate(-960px,0);opacity:0}}
+  @keyframes hl{0%{stroke:#42617f;fill:#172536}1%,7%{stroke:#58a6ff;fill:#1d3a57}9%,100%{stroke:#42617f;fill:#172536}}
+  @keyframes hl16{0%{stroke:#42617f;fill:#172536}1%,15%{stroke:#3fb950;fill:#17402f}17%,100%{stroke:#42617f;fill:#172536}}
+  @keyframes hlp{0%,7%{stroke:#58a6ff;fill:#1d3a57}9%,87%{stroke:#42617f;fill:#172536}89%,100%{stroke:#3fb950;fill:#17402f}}
+  @keyframes tx8{0%{opacity:0}1%,7%{opacity:1}8%,100%{opacity:0}}
+  @keyframes tx26{0%{opacity:0}1%,25%{opacity:1}26%,100%{opacity:0}}
+  @keyframes tx10{0%{opacity:0}1%,9%{opacity:1}10%,100%{opacity:0}}
+
+  svg:hover *{animation-play-state:paused}
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important}
+    .packet,.back,.dot{display:none}
+    .nd,.ph,.sv{stroke:#58a6ff}
+    .e9{opacity:1}
+  }
+</style>
+
+<rect width="1200" height="3130" rx="28" fill="url(#bg)"/>
+<rect x="32" y="32" width="1136" height="3066" rx="24" fill="none" stroke="#263445"/>
+
+<!-- HEADER -->
+<text x="70" y="100" font-size="18" font-weight="700" letter-spacing="3" class="g">NETWORKING, WITHOUT THE JARGON</text>
+<text x="70" y="160" font-size="48" font-weight="800">How does your order</text>
+<text x="70" y="216" font-size="48" font-weight="800">travel across the internet?</text>
+<text x="72" y="262" font-size="22" class="m">Imagine ordering a pizza online. Follow the request from your phone to the kitchen and back.</text>
+<rect x="70" y="295" width="1060" height="100" rx="18" fill="#132a25" stroke="#285b45"/>
+<text x="98" y="326" font-size="18" font-weight="700" class="g">THE STORY</text>
+<text x="98" y="356" font-size="20">You tap “Place order”. Your phone must find the shop, connect to the right computer,</text>
+<text x="98" y="381" font-size="20">get past the security rules, and bring the answer safely back to you.</text>
+
+<!-- ROUTE -->
+<text x="50" y="436" font-size="17" font-weight="700" class="g">REQUEST  →  travels along the top lane</text>
+<path d="M120 452H1100" class="lane" marker-end="url(#arrow)"/>
+<path d="M120 452V470M280 452V470M440 452V470M600 452V470M760 452V470M920 452V470M1080 452V470" class="tick"/>
+<path d="M1080 775H100" class="lane" marker-end="url(#arrow)"/>
+
+<!-- 1 phone -->
+<g transform="translate(120,0)">
+  <rect class="node ph" x="-70" y="470" width="140" height="160" rx="18"/>
+  <circle cx="0" cy="518" r="25" fill="#183b31" stroke="#3fb950" stroke-width="2"/>
+  <rect x="-11" y="502" width="22" height="32" rx="4" fill="none" stroke="#3fb950" stroke-width="2.5"/><circle cx="0" cy="528" r="1.8" fill="#3fb950"/>
+  <text x="0" y="580" text-anchor="middle" font-size="17" font-weight="700">YOUR PHONE</text>
+  <text x="0" y="606" text-anchor="middle" font-size="17" class="m">You tap order</text>
+  <rect class="pill" x="-70" y="642" width="140" height="64" rx="12"/>
+  <text x="0" y="667" text-anchor="middle" font-size="16" class="b">Browser or</text><text x="0" y="689" text-anchor="middle" font-size="16" class="b">mobile app</text>
+</g>
+<!-- 2 DNS -->
+<g transform="translate(280,0)">
+  <rect class="node nd d1" x="-70" y="470" width="140" height="160" rx="18"/>
+  <circle cx="0" cy="518" r="25" fill="#172f49" stroke="#58a6ff" stroke-width="2"/>
+  <text x="0" y="526" text-anchor="middle" font-size="21" font-weight="700" class="b">DNS</text>
+  <text x="0" y="580" text-anchor="middle" font-size="17" font-weight="700">DNS LOOKUP</text>
+  <text x="0" y="606" text-anchor="middle" font-size="17" class="m">Phonebook</text>
+  <rect class="pill" x="-70" y="642" width="140" height="64" rx="12"/>
+  <text x="0" y="667" text-anchor="middle" font-size="16" class="b">Resolver +</text><text x="0" y="689" text-anchor="middle" font-size="16" class="b">authoritative</text>
+</g>
+<!-- 3 IP + port -->
+<g transform="translate(440,0)">
+  <rect class="node nd d2" x="-70" y="470" width="140" height="160" rx="18"/>
+  <circle cx="0" cy="518" r="25" fill="#172f49" stroke="#58a6ff" stroke-width="2"/>
+  <text x="0" y="526" text-anchor="middle" font-size="22" font-weight="700" class="b">IP</text>
+  <text x="0" y="580" text-anchor="middle" font-size="17" font-weight="700">IP + PORT</text>
+  <text x="0" y="606" text-anchor="middle" font-size="17" class="m">Street address</text>
+  <rect class="pill" x="-70" y="642" width="140" height="64" rx="12"/>
+  <text x="0" y="667" text-anchor="middle" font-size="16" class="b">Public IP</text><text x="0" y="689" text-anchor="middle" font-size="16" class="b">TCP :443 + TLS</text>
+</g>
+<!-- 4 router -->
+<g transform="translate(600,0)">
+  <rect class="node nd d3" x="-70" y="470" width="140" height="160" rx="18"/>
+  <circle cx="0" cy="518" r="25" fill="#2e2918" stroke="#d29922" stroke-width="2"/>
+  <path d="M-15 518h30m-9 -9l9 9 -9 9" stroke="#e3b341" stroke-width="3" fill="none"/>
+  <text x="0" y="580" text-anchor="middle" font-size="17" font-weight="700">ROUTER</text>
+  <text x="0" y="606" text-anchor="middle" font-size="17" class="m">Traffic guide</text>
+  <rect class="pill" x="-70" y="642" width="140" height="64" rx="12"/>
+  <text x="0" y="667" text-anchor="middle" font-size="16" class="b">VPC route</text><text x="0" y="689" text-anchor="middle" font-size="16" class="b">table / gateway</text>
+</g>
+<!-- 5 firewall -->
+<g transform="translate(760,0)">
+  <rect class="node nd d4" x="-70" y="470" width="140" height="160" rx="18"/>
+  <circle cx="0" cy="518" r="25" fill="#352020" stroke="#f85149" stroke-width="2"/>
+  <path d="M0 500l16 7v12c0 11-8 17-16 21-8-4-16-10-16-21v-12z" fill="none" stroke="#ff7b72" stroke-width="2.5"/>
+  <text x="0" y="580" text-anchor="middle" font-size="17" font-weight="700">FIREWALL</text>
+  <text x="0" y="606" text-anchor="middle" font-size="17" class="m">Security guard</text>
+  <rect class="pill" x="-70" y="642" width="140" height="64" rx="12"/>
+  <text x="0" y="667" text-anchor="middle" font-size="16" class="b">NSG / security</text><text x="0" y="689" text-anchor="middle" font-size="16" class="b">group rules</text>
+</g>
+<!-- 6 load balancer -->
+<g transform="translate(920,0)">
+  <rect class="node nd d5" x="-70" y="470" width="140" height="160" rx="18"/>
+  <circle cx="0" cy="518" r="25" fill="#2c2140" stroke="#bc8cff" stroke-width="2"/>
+  <path d="M-13 508h26M-13 518h26M-13 528h26" stroke="#d2a8ff" stroke-width="3"/>
+  <text x="0" y="580" text-anchor="middle" font-size="17" font-weight="700">LOAD BAL.</text>
+  <text x="0" y="606" text-anchor="middle" font-size="17" class="m">Queue manager</text>
+  <rect class="pill" x="-70" y="642" width="140" height="64" rx="12"/>
+  <text x="0" y="667" text-anchor="middle" font-size="16" class="b">Nginx / App</text><text x="0" y="689" text-anchor="middle" font-size="16" class="b">Gateway</text>
+</g>
+<!-- 7 servers -->
+<g transform="translate(1080,0)">
+  <rect class="node sv" x="-70" y="470" width="140" height="160" rx="18"/>
+  <circle cx="0" cy="518" r="25" fill="#183b31" stroke="#3fb950" stroke-width="2"/>
+  <rect x="-14" y="504" width="28" height="28" rx="4" fill="none" stroke="#56d364" stroke-width="2"/>
+  <path d="M-8 512h16M-8 518h16M-8 524h16" stroke="#56d364" stroke-width="2"/>
+  <text x="0" y="580" text-anchor="middle" font-size="17" font-weight="700">SERVERS</text>
+  <text x="0" y="606" text-anchor="middle" font-size="17" class="m">The kitchens</text>
+  <rect class="pill" x="-70" y="642" width="140" height="64" rx="12"/>
+  <text x="0" y="667" text-anchor="middle" font-size="16" class="b">VMs in a</text><text x="0" y="689" text-anchor="middle" font-size="16" class="b">backend pool</text>
+</g>
+<text x="50" y="738" font-size="18" class="m">Blue boxes: what each stage is called in a real cloud setup (Azure / Nginx).</text>
+<text x="50" y="806" font-size="17" font-weight="700" class="b">←  RESPONSE  travels back along the bottom lane</text>
+
+<!-- packets (drawn after nodes so they stay visible) -->
+<circle class="packet" cx="120" cy="452" r="10" fill="#3fb950"/>
+<circle class="back" cx="1080" cy="775" r="10" fill="#58a6ff"/>
+
+<!-- live narration -->
+<rect x="50" y="830" width="1100" height="90" rx="16" fill="#0d1723" stroke="#2b3a4d" stroke-width="1.5"/>
+<text x="78" y="858" font-size="16" font-weight="700" letter-spacing="2" class="g">RIGHT NOW</text>
+<text x="1122" y="858" font-size="16" text-anchor="end" class="dim">Hover to pause</text>
+<text class="tx e0" x="78" y="896" font-size="20">Your phone builds the request: “place 1 pizza order”, addressed to pizzashop.com.</text>
+<text class="tx e1" x="78" y="896" font-size="20">DNS: the phone asks a resolver, which asks the name’s owner, and gets back an IP address.</text>
+<text class="tx e2" x="78" y="896" font-size="20">IP + port: connect to that IP on port 443, then set up an encrypted TLS tunnel.</text>
+<text class="tx e3" x="78" y="896" font-size="20">Router: each hop reads the destination IP and forwards the packet to the next network.</text>
+<text class="tx e4" x="78" y="896" font-size="20">Firewall: rules check source, port and protocol. Port 443 is allowed; the rest is dropped.</text>
+<text class="tx e5" x="78" y="896" font-size="20">Load balancer: picks a healthy server using its health checks, then forwards the order.</text>
+<text class="tx e6" x="78" y="896" font-size="20">Server: the app receives the order, validates it, and saves it to its database.</text>
+<text class="tx e7" x="78" y="896" font-size="20">The server finishes and builds a reply: “200 OK, order received”.</text>
+<text class="tx e8" x="78" y="896" font-size="20">The response retraces the path back, over the same encrypted connection.</text>
+<text class="tx e9" x="78" y="896" font-size="20">Your phone shows “Order received!”. The whole trip took a fraction of a second.</text>
+
+<!-- STAGES IN PLAIN WORDS -->
+<text x="50" y="962" font-size="18" font-weight="700" letter-spacing="3" class="g">THE STAGES IN PLAIN WORDS</text>
+<g>
+  <rect class="card" x="50" y="985" width="540" height="130" rx="18"/><circle cx="88" cy="1023" r="20" fill="#172f49"/><text x="88" y="1030" text-anchor="middle" font-size="18" font-weight="700" class="b">1</text>
+  <text x="122" y="1030" class="term b">DNS — the contact list</text>
+  <text x="78" y="1068" font-size="19">You know the shop’s name, not its address.</text>
+  <text x="78" y="1097" font-size="19" class="m">DNS looks the name up and returns an IP.</text>
+
+  <rect class="card" x="610" y="985" width="540" height="130" rx="18"/><circle cx="648" cy="1023" r="20" fill="#172f49"/><text x="648" y="1030" text-anchor="middle" font-size="18" font-weight="700" class="b">2</text>
+  <text x="682" y="1030" class="term b">IP address — the street address</text>
+  <text x="638" y="1068" font-size="19">Computers need a destination, like a driver.</text>
+  <text x="638" y="1097" font-size="19" class="m">An IP address says where the data should go.</text>
+
+  <rect class="card" x="50" y="1135" width="540" height="130" rx="18"/><circle cx="88" cy="1173" r="20" fill="#2e2918"/><text x="88" y="1180" text-anchor="middle" font-size="18" font-weight="700" class="a">3</text>
+  <text x="122" y="1180" class="term a">Router — the road junction</text>
+  <text x="78" y="1218" font-size="19">A router reads the destination and picks a path.</text>
+  <text x="78" y="1247" font-size="19" class="m">It links one network to the next, hop by hop.</text>
+
+  <rect class="card" x="610" y="1135" width="540" height="130" rx="18"/><circle cx="648" cy="1173" r="20" fill="#352020"/><text x="648" y="1180" text-anchor="middle" font-size="18" font-weight="700" class="r">4</text>
+  <text x="682" y="1180" class="term r">Firewall — the security guard</text>
+  <text x="638" y="1218" font-size="19">Not every visitor should get through.</text>
+  <text x="638" y="1247" font-size="19" class="m">Rules allow or block by IP, port and protocol.</text>
+
+  <rect class="card" x="50" y="1285" width="540" height="130" rx="18"/><circle cx="88" cy="1323" r="20" fill="#2c2140"/><text x="88" y="1330" text-anchor="middle" font-size="18" font-weight="700" class="p">5</text>
+  <text x="122" y="1330" class="term p">Load balancer — the queue manager</text>
+  <text x="78" y="1368" font-size="19">Too many orders can overload one computer.</text>
+  <text x="78" y="1397" font-size="19" class="m">It spreads requests across healthy servers.</text>
+
+  <rect class="card" x="610" y="1285" width="540" height="130" rx="18"/><circle cx="648" cy="1323" r="20" fill="#183b31"/><text x="648" y="1330" text-anchor="middle" font-size="18" font-weight="700" class="g">6</text>
+  <text x="682" y="1330" class="term g">Server — the restaurant kitchen</text>
+  <text x="638" y="1368" font-size="19">The server receives the order and does the work.</text>
+  <text x="638" y="1397" font-size="19" class="m">It sends the result back to your phone.</text>
+</g>
+
+<text x="50" y="1465" font-size="18" font-weight="700" letter-spacing="3" class="g">BEHIND THE CURTAIN</text>
+
+<!-- PANEL 1: DNS in two steps -->
+<g transform="translate(0,1495)">
+  <rect class="card" x="50" y="0" width="1100" height="230" rx="18"/>
+  <text x="78" y="42" class="term b">DNS in two steps</text>
+  <text x="78" y="74" font-size="18" class="m">Your phone doesn’t ask the whole internet. It asks a resolver, which asks the owner of the name.</text>
+  <rect x="90" y="100" width="170" height="70" rx="12" class="pill"/>
+  <text x="175" y="128" text-anchor="middle" font-size="20" font-weight="700">Your phone</text><text x="175" y="153" text-anchor="middle" font-size="18" class="m">needs an IP</text>
+  <rect x="480" y="100" width="240" height="70" rx="12" class="pill"/>
+  <text x="600" y="128" text-anchor="middle" font-size="20" font-weight="700">Resolver</text><text x="600" y="153" text-anchor="middle" font-size="18" class="m">ISP or 8.8.8.8</text>
+  <rect x="920" y="100" width="190" height="70" rx="12" class="pill"/>
+  <text x="1015" y="128" text-anchor="middle" font-size="20" font-weight="700">Authoritative</text><text x="1015" y="153" text-anchor="middle" font-size="18" class="m">owns pizzashop.com</text>
+  <path d="M262 126H478" stroke="#58a6ff" stroke-width="3" fill="none" marker-end="url(#arrowB)"/>
+  <path d="M720 126H918" stroke="#58a6ff" stroke-width="3" fill="none" marker-end="url(#arrowB)"/>
+  <path d="M478 152H262" stroke="#3fb950" stroke-width="3" stroke-dasharray="8 7" fill="none" marker-end="url(#arrowG)"/>
+  <path d="M918 152H720" stroke="#3fb950" stroke-width="3" stroke-dasharray="8 7" fill="none" marker-end="url(#arrowG)"/>
+  <text x="370" y="110" text-anchor="middle" font-size="18" class="b">1. find pizzashop.com</text>
+  <text x="819" y="110" text-anchor="middle" font-size="18" class="b">2. ask the name’s owner</text>
+  <text x="370" y="180" text-anchor="middle" font-size="18" class="g">4. here’s the IP</text>
+  <text x="819" y="180" text-anchor="middle" font-size="18" class="g">3. IP: 203.0.113.10</text>
+  <text x="78" y="212" font-size="18" class="m">The answer is cached for a set time (the TTL), so the next lookup is instant.</text>
+  <circle class="dot" r="6" fill="#58a6ff"><animateMotion dur="2.5s" repeatCount="indefinite" path="M262 126H478"/></circle>
+  <circle class="dot" r="6" fill="#58a6ff"><animateMotion dur="2.5s" begin="1.2s" repeatCount="indefinite" path="M720 126H918"/></circle>
+  <circle class="dot" r="6" fill="#3fb950"><animateMotion dur="2.5s" begin="0.6s" repeatCount="indefinite" path="M918 152H720"/></circle>
+  <circle class="dot" r="6" fill="#3fb950"><animateMotion dur="2.5s" begin="1.8s" repeatCount="indefinite" path="M478 152H262"/></circle>
+</g>
+
+<!-- PANEL 2: connecting safely -->
+<g transform="translate(0,1755)">
+  <rect class="card" x="50" y="0" width="1100" height="200" rx="18"/>
+  <text x="78" y="42" class="term b">Connecting safely: port, TCP and TLS</text>
+  <text x="78" y="74" font-size="18" class="m">The IP gets you to the building. The port (443 for HTTPS) gets you to the right door.</text>
+  <rect x="80" y="100" width="120" height="50" rx="10" class="pill" stroke="#58a6ff"/><text x="140" y="132" text-anchor="middle" font-size="18" font-weight="700">1 SYN</text>
+  <rect x="230" y="100" width="150" height="50" rx="10" class="pill" stroke="#58a6ff"/><text x="305" y="132" text-anchor="middle" font-size="18" font-weight="700">2 SYN-ACK</text>
+  <rect x="410" y="100" width="120" height="50" rx="10" class="pill" stroke="#58a6ff"/><text x="470" y="132" text-anchor="middle" font-size="18" font-weight="700">3 ACK</text>
+  <rect x="560" y="100" width="300" height="50" rx="10" class="pill" stroke="#bc8cff"/><text x="710" y="132" text-anchor="middle" font-size="18" font-weight="700">4 TLS hello + certificate</text>
+  <rect x="890" y="100" width="200" height="50" rx="10" class="pill" stroke="#3fb950"/><text x="990" y="132" text-anchor="middle" font-size="18" font-weight="700">5 HTTP request</text>
+  <path d="M202 125h26M382 125h26M532 125h26M862 125h26" stroke="#6b8399" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M80 162H530" stroke="#58a6ff" stroke-width="2"/><path d="M560 162H860" stroke="#bc8cff" stroke-width="2"/><path d="M890 162H1090" stroke="#3fb950" stroke-width="2"/>
+  <text x="305" y="188" text-anchor="middle" font-size="18" class="b">TCP handshake: both sides agree to talk</text>
+  <text x="710" y="188" text-anchor="middle" font-size="18" class="p">TLS: encryption starts</text>
+  <text x="990" y="188" text-anchor="middle" font-size="18" class="g">the order itself, on :443</text>
+</g>
+
+<!-- PANEL 3: load balancer + health checks -->
+<g transform="translate(0,1985)">
+  <rect class="card" x="50" y="0" width="1100" height="410" rx="18"/>
+  <text x="78" y="42" class="term b">Many servers, one front door</text>
+  <text x="78" y="74" font-size="18" class="m">The load balancer checks each server’s health, then sends every order to a healthy one.</text>
+  <path d="M330 215L700 138M330 215L700 218M330 215L700 298" stroke="#4b6a88" stroke-width="3" fill="none"/>
+  <path d="M330 235L700 150M330 235L700 230M330 235L700 310" stroke="#e3b341" stroke-width="2" stroke-dasharray="4 6" opacity=".55" fill="none"/>
+  <rect x="90" y="170" width="240" height="90" rx="14" fill="#2c2140" stroke="#bc8cff" stroke-width="2"/>
+  <text x="210" y="208" text-anchor="middle" font-size="20" font-weight="700">Load balancer</text>
+  <text x="210" y="236" text-anchor="middle" font-size="18" class="m">Nginx / App Gateway</text>
+  <rect x="700" y="110" width="260" height="56" rx="12" fill="#183b31" stroke="#3fb950" stroke-width="2"/>
+  <text x="720" y="135" font-size="20" font-weight="700">Server A</text><text x="720" y="158" font-size="18" class="g">healthy · gets orders</text>
+  <rect x="700" y="190" width="260" height="56" rx="12" fill="#183b31" stroke="#3fb950" stroke-width="2"/>
+  <text x="720" y="215" font-size="20" font-weight="700">Server B</text><text x="720" y="238" font-size="18" class="g">healthy · gets orders</text>
+  <rect x="700" y="270" width="260" height="56" rx="12" fill="#352020" stroke="#f85149" stroke-width="2"/>
+  <text x="720" y="295" font-size="20" font-weight="700">Server C</text><text x="720" y="318" font-size="18" class="r">DOWN · skipped</text>
+  <!-- orders: round robin A, B -->
+  <circle class="dot" r="8" fill="#3fb950" opacity="0"><animateMotion dur="6s" repeatCount="indefinite" path="M330 215L700 138"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="6s" repeatCount="indefinite"/></circle>
+  <circle class="dot" r="8" fill="#3fb950" opacity="0"><animateMotion dur="6s" begin="3s" repeatCount="indefinite" path="M330 215L700 218"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="6s" begin="3s" repeatCount="indefinite"/></circle>
+  <!-- health checks: A, B answer; C never does -->
+  <circle class="dot" r="6" fill="#e3b341"><animateMotion dur="4s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;0.5;1" calcMode="linear" path="M330 235L700 150"/></circle>
+  <circle class="dot" r="6" fill="#e3b341"><animateMotion dur="4s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;0.5;1" calcMode="linear" path="M330 235L700 230"/></circle>
+  <circle class="dot" r="6" fill="#e3b341"><animateMotion dur="4s" repeatCount="indefinite" keyPoints="0;0.95" keyTimes="0;1" calcMode="linear" path="M330 235L700 310"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;0.8;1" dur="4s" repeatCount="indefinite"/></circle>
+  <circle cx="100" cy="292" r="8" fill="#3fb950"/><text x="120" y="298" font-size="18">order (the request)</text>
+  <circle cx="100" cy="322" r="6" fill="#e3b341"/><text x="120" y="328" font-size="18">health check every 5 s</text>
+  <text x="78" y="374" font-size="20">Round robin: each new order goes to the next healthy server.</text>
+  <text x="78" y="402" font-size="20" class="m">If Server C keeps failing its health check, it gets no orders until it recovers.</text>
+</g>
+
+<!-- PANEL 4: troubleshooting -->
+<g transform="translate(0,2425)">
+  <rect class="card" x="50" y="0" width="1100" height="565" rx="18"/>
+  <text x="78" y="42" class="term b">When it breaks: where to look first</text>
+  <text x="78" y="74" font-size="18" class="m">Each stage fails in a different way. Match the symptom, then run the command.</text>
+  <text x="80" y="127" font-size="17" font-weight="700" letter-spacing="2" class="g">STAGE</text>
+  <text x="270" y="127" font-size="17" font-weight="700" letter-spacing="2" class="g">SYMPTOM</text>
+  <text x="640" y="127" font-size="17" font-weight="700" letter-spacing="2" class="g">COMMAND</text>
+  <rect class="row" x="70" y="150" width="1060" height="48" rx="10"/><text x="80" y="181" font-size="19" font-weight="700">DNS</text><text x="270" y="181" font-size="19">Site not found, or wrong IP</text><text x="640" y="181" font-size="18" class="mono">nslookup pizzashop.com</text>
+  <rect class="row" x="70" y="206" width="1060" height="48" rx="10" opacity=".55"/><text x="80" y="237" font-size="19" font-weight="700">Port</text><text x="270" y="237" font-size="19">Timed out vs refused</text><text x="640" y="237" font-size="18" class="mono">nc -vz pizzashop.com 443</text>
+  <rect class="row" x="70" y="262" width="1060" height="48" rx="10"/><text x="80" y="293" font-size="19" font-weight="700">TLS</text><text x="270" y="293" font-size="19">Certificate warning</text><text x="640" y="293" font-size="18" class="mono">openssl s_client -connect pizzashop.com:443</text>
+  <rect class="row" x="70" y="318" width="1060" height="48" rx="10" opacity=".55"/><text x="80" y="349" font-size="19" font-weight="700">Router</text><text x="270" y="349" font-size="19">Packets stop partway</text><text x="640" y="349" font-size="18" class="mono">traceroute pizzashop.com</text>
+  <rect class="row" x="70" y="374" width="1060" height="48" rx="10"/><text x="80" y="405" font-size="19" font-weight="700">Firewall</text><text x="270" y="405" font-size="19">Hangs, then times out</text><text x="640" y="405" font-size="18" class="mono">curl -v --max-time 5 https://pizzashop.com</text>
+  <rect class="row" x="70" y="430" width="1060" height="48" rx="10" opacity=".55"/><text x="80" y="461" font-size="19" font-weight="700">Balancer / server</text><text x="270" y="461" font-size="19">502 or 503 errors</text><text x="640" y="461" font-size="18" class="mono">curl -I https://pizzashop.com</text>
+  <text x="78" y="516" font-size="18" class="m">“Timed out” usually means a firewall or route is silently dropping traffic.</text>
+  <text x="78" y="544" font-size="18" class="m">“Connection refused” means traffic arrived, but nothing is listening on that port.</text>
+</g>
+
+<text x="70" y="3040" font-size="18" font-weight="700" letter-spacing="3" class="g">DEVOPS CONNECTION</text>
+<text x="70" y="3070" font-size="20" class="m">These same building blocks help teams connect, protect, scale and troubleshoot cloud applications.</text>
+<text x="1130" y="3112" text-anchor="end" font-size="16" class="dim">A visual learning guide · networking fundamentals · v2</text>
+</svg>

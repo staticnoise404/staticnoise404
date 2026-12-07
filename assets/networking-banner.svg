@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 565" role="img" aria-labelledby="title desc">
+<title id="title">How a request reaches your server: DNS, firewall, load balancer</title>
+<desc id="desc">Animated banner showing a request travelling from a phone through DNS, IP and port, router, firewall and load balancer to the servers, and the response coming back.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#111c2b"/></linearGradient>
+  <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="#6b8399" stroke-width="1.5"/></marker>
+</defs>
+<style>
+  text{font-family:Arial,Helvetica,sans-serif;fill:#e6edf3}
+  .m{fill:#b4bfcc}.g{fill:#3fb950}.b{fill:#79c0ff}
+  .node{fill:#172536;stroke:#42617f;stroke-width:2}
+  .pill{fill:#0f1b2a;stroke:#2b3a4d;stroke-width:1.5}
+  .lane{fill:none;stroke:#4b6a88;stroke-width:3;stroke-linecap:round;stroke-dasharray:9 12}
+  .tick{fill:none;stroke:#2b3a4d;stroke-width:2}
+  .packet{filter:url(#glow);animation:go 28s linear infinite}
+  .back{filter:url(#glow);opacity:0;animation:back 28s linear infinite}
+  .nd{animation:hl 28s linear infinite}
+  .d1{animation-delay:2.24s}.d2{animation-delay:4.48s}.d3{animation-delay:6.72s}.d4{animation-delay:8.96s}.d5{animation-delay:11.2s}
+  .ph{animation:hlp 28s linear infinite}
+  .sv{animation:hl16 28s linear infinite 13.44s}
+  .tx{opacity:0;animation:tx8 28s linear infinite}
+  .e1{animation-delay:2.24s}.e2{animation-delay:4.48s}.e3{animation-delay:6.72s}.e4{animation-delay:8.96s}.e5{animation-delay:11.2s}.e6{animation-delay:13.44s}.e7{animation-delay:15.68s}
+  .e8{animation:tx26 28s linear infinite 17.92s}
+  .e9{animation:tx10 28s linear infinite 25.2s}
+  @keyframes go{
+    0%{transform:translate(0,0);opacity:0}1%{transform:translate(0,0);opacity:1}6%{transform:translate(0,0)}
+    9%,14%{transform:translate(160px,0)}17%,22%{transform:translate(320px,0)}
+    25%,30%{transform:translate(480px,0)}33%,38%{transform:translate(640px,0)}
+    41%,46%{transform:translate(800px,0)}49%,54%{transform:translate(960px,0);opacity:1}
+    56%,100%{transform:translate(960px,0);opacity:0}}
+  @keyframes back{
+    0%,63%{transform:translate(0,0);opacity:0}64%{transform:translate(0,0);opacity:1}
+    88%{transform:translate(-960px,0);opacity:1}90%,100%{transform:translate(-960px,0);opacity:0}}
+  @keyframes hl{0%{stroke:#42617f;fill:#172536}1%,7%{stroke:#58a6ff;fill:#1d3a57}9%,100%{stroke:#42617f;fill:#172536}}
+  @keyframes hl16{0%{stroke:#42617f;fill:#172536}1%,15%{stroke:#3fb950;fill:#17402f}17%,100%{stroke:#42617f;fill:#172536}}
+  @keyframes hlp{0%,7%{stroke:#58a6ff;fill:#1d3a57}9%,87%{stroke:#42617f;fill:#172536}89%,100%{stroke:#3fb950;fill:#17402f}}
+  @keyframes tx8{0%{opacity:0}1%,7%{opacity:1}8%,100%{opacity:0}}
+  @keyframes tx26{0%{opacity:0}1%,25%{opacity:1}26%,100%{opacity:0}}
+  @keyframes tx10{0%{opacity:0}1%,9%{opacity:1}10%,100%{opacity:0}}
+  .trail{transform-origin:120px 192px;animation:tr 28s linear infinite}
+  .trailb{transform-origin:1080px 438px;animation:trb 28s linear infinite}
+  .bd1{animation:bd1 28s linear infinite}
+  .bd2{opacity:0;animation:bd2 28s linear infinite}
+  @keyframes tr{0%,6%{transform:scaleX(0);opacity:1}9%,14%{transform:scaleX(.1667)}17%,22%{transform:scaleX(.3333)}25%,30%{transform:scaleX(.5)}33%,38%{transform:scaleX(.6667)}41%,46%{transform:scaleX(.8333)}49%,54%{transform:scaleX(1);opacity:1}57%,100%{transform:scaleX(1);opacity:0}}
+  @keyframes trb{0%,63%{transform:scaleX(0);opacity:1}88%{transform:scaleX(1);opacity:1}92%,100%{transform:scaleX(1);opacity:0}}
+  @keyframes bd1{0%,55%{opacity:1}57%,100%{opacity:0}}
+  @keyframes bd2{0%,62%{opacity:0}64%,98%{opacity:1}100%{opacity:0}}
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important}
+    .packet,.back,.trail,.trailb,.bd1{display:none}
+    .bd2{opacity:1}
+    .nd,.ph,.sv{stroke:#58a6ff}
+    .e9{opacity:1}
+  }
+</style>
+
+<rect width="1200" height="565" rx="24" fill="url(#bg)"/>
+<rect x="14" y="14" width="1172" height="537" rx="18" fill="none" stroke="#263445"/>
+
+<text x="50" y="62" font-size="18" font-weight="700" letter-spacing="3" class="g">NETWORKING FUNDAMENTALS</text>
+<text x="50" y="114" font-size="42" font-weight="800">How does a request reach your server?</text>
+<text x="50" y="150" font-size="20" class="m">DNS → firewall → load balancer → server, and back. Follow the glowing dot.</text>
+
+<path d="M120 192H1100" class="lane" marker-end="url(#arrow)"/>
+<path d="M120 192V215M280 192V215M440 192V215M600 192V215M760 192V215M920 192V215M1080 192V215" class="tick"/>
+<path d="M1080 438H100" class="lane" marker-end="url(#arrow)"/>
+<rect class="trail" x="120" y="190" width="960" height="4" rx="2" fill="#3fb950" opacity="0"/>
+<rect class="trailb" x="120" y="436" width="960" height="4" rx="2" fill="#58a6ff" opacity="0"/>
+
+<g transform="translate(120,0)">
+  <rect class="node ph" x="-70" y="215" width="140" height="120" rx="18"/>
+  <g transform="translate(0,-255)"><circle cx="0" cy="518" r="25" fill="#183b31" stroke="#3fb950" stroke-width="2"/><rect x="-11" y="502" width="22" height="32" rx="4" fill="none" stroke="#3fb950" stroke-width="2.5"/><circle cx="0" cy="528" r="1.8" fill="#3fb950"/></g>
+  <text x="0" y="318" text-anchor="middle" font-size="17" font-weight="700">YOUR PHONE</text>
+  <rect class="pill" x="-70" y="347" width="140" height="58" rx="12"/>
+  <text x="0" y="371" text-anchor="middle" font-size="16" class="b">Browser or</text><text x="0" y="392" text-anchor="middle" font-size="16" class="b">mobile app</text>
+</g>
+<g transform="translate(280,0)">
+  <rect class="node nd d1" x="-70" y="215" width="140" height="120" rx="18"/>
+  <g transform="translate(0,-255)"><circle cx="0" cy="518" r="25" fill="#172f49" stroke="#58a6ff" stroke-width="2"/><text x="0" y="526" text-anchor="middle" font-size="21" font-weight="700" class="b">DNS</text></g>
+  <text x="0" y="318" text-anchor="middle" font-size="17" font-weight="700">DNS LOOKUP</text>
+  <rect class="pill" x="-70" y="347" width="140" height="58" rx="12"/>
+  <text x="0" y="371" text-anchor="middle" font-size="16" class="b">Resolver +</text><text x="0" y="392" text-anchor="middle" font-size="16" class="b">authoritative</text>
+</g>
+<g transform="translate(440,0)">
+  <rect class="node nd d2" x="-70" y="215" width="140" height="120" rx="18"/>
+  <g transform="translate(0,-255)"><circle cx="0" cy="518" r="25" fill="#172f49" stroke="#58a6ff" stroke-width="2"/><text x="0" y="526" text-anchor="middle" font-size="22" font-weight="700" class="b">IP</text></g>
+  <text x="0" y="318" text-anchor="middle" font-size="17" font-weight="700">IP + PORT</text>
+  <rect class="pill" x="-70" y="347" width="140" height="58" rx="12"/>
+  <text x="0" y="371" text-anchor="middle" font-size="16" class="b">Public IP</text><text x="0" y="392" text-anchor="middle" font-size="16" class="b">TCP :443 + TLS</text>
+</g>
+<g transform="translate(600,0)">
+  <rect class="node nd d3" x="-70" y="215" width="140" height="120" rx="18"/>
+  <g transform="translate(0,-255)"><circle cx="0" cy="518" r="25" fill="#2e2918" stroke="#d29922" stroke-width="2"/><path d="M-15 518h30m-9 -9l9 9 -9 9" stroke="#e3b341" stroke-width="3" fill="none"/></g>
+  <text x="0" y="318" text-anchor="middle" font-size="17" font-weight="700">ROUTER</text>
+  <rect class="pill" x="-70" y="347" width="140" height="58" rx="12"/>
+  <text x="0" y="371" text-anchor="middle" font-size="16" class="b">VPC route</text><text x="0" y="392" text-anchor="middle" font-size="16" class="b">table / gateway</text>
+</g>
+<g transform="translate(760,0)">
+  <rect class="node nd d4" x="-70" y="215" width="140" height="120" rx="18"/>
+  <g transform="translate(0,-255)"><circle cx="0" cy="518" r="25" fill="#352020" stroke="#f85149" stroke-width="2"/><path d="M0 500l16 7v12c0 11-8 17-16 21-8-4-16-10-16-21v-12z" fill="none" stroke="#ff7b72" stroke-width="2.5"/></g>
+  <text x="0" y="318" text-anchor="middle" font-size="17" font-weight="700">FIREWALL</text>
+  <rect class="pill" x="-70" y="347" width="140" height="58" rx="12"/>
+  <text x="0" y="371" text-anchor="middle" font-size="16" class="b">NSG / security</text><text x="0" y="392" text-anchor="middle" font-size="16" class="b">group rules</text>
+</g>
+<g transform="translate(920,0)">
+  <rect class="node nd d5" x="-70" y="215" width="140" height="120" rx="18"/>
+  <g transform="translate(0,-255)"><circle cx="0" cy="518" r="25" fill="#2c2140" stroke="#bc8cff" stroke-width="2"/><path d="M-13 508h26M-13 518h26M-13 528h26" stroke="#d2a8ff" stroke-width="3"/></g>
+  <text x="0" y="318" text-anchor="middle" font-size="17" font-weight="700">LOAD BAL.</text>
+  <rect class="pill" x="-70" y="347" width="140" height="58" rx="12"/>
+  <text x="0" y="371" text-anchor="middle" font-size="16" class="b">Nginx / App</text><text x="0" y="392" text-anchor="middle" font-size="16" class="b">Gateway</text>
+</g>
+<g transform="translate(1080,0)">
+  <rect class="node sv" x="-70" y="215" width="140" height="120" rx="18"/>
+  <g transform="translate(0,-255)"><circle cx="0" cy="518" r="25" fill="#183b31" stroke="#3fb950" stroke-width="2"/><rect x="-14" y="504" width="28" height="28" rx="4" fill="none" stroke="#56d364" stroke-width="2"/><path d="M-8 512h16M-8 518h16M-8 524h16" stroke="#56d364" stroke-width="2"/></g>
+  <text x="0" y="318" text-anchor="middle" font-size="17" font-weight="700">SERVERS</text>
+  <rect class="pill" x="-70" y="347" width="140" height="58" rx="12"/>
+  <text x="0" y="371" text-anchor="middle" font-size="16" class="b">VMs in a</text><text x="0" y="392" text-anchor="middle" font-size="16" class="b">backend pool</text>
+</g>
+
+<circle class="packet" cx="120" cy="192" r="10" fill="#3fb950"/>
+<circle class="back" cx="1080" cy="438" r="10" fill="#58a6ff"/>
+
+<rect x="50" y="462" width="1100" height="80" rx="16" fill="#0d1723" stroke="#2b3a4d" stroke-width="1.5"/>
+<text x="78" y="488" font-size="16" font-weight="700" letter-spacing="2" class="g">RIGHT NOW</text>
+<g class="bd1"><rect x="930" y="482" width="190" height="44" rx="22" fill="#172f49" stroke="#58a6ff" stroke-width="2"/><text x="1025" y="511" text-anchor="middle" font-size="18" font-weight="700" class="b">POST /order</text></g>
+<g class="bd2"><rect x="930" y="482" width="190" height="44" rx="22" fill="#17402f" stroke="#3fb950" stroke-width="2"/><text x="1025" y="511" text-anchor="middle" font-size="18" font-weight="700" class="g">200 OK</text></g>
+<text class="tx e0" x="78" y="522" font-size="20">Your phone builds the request and addresses it to pizzashop.com.</text>
+<text class="tx e1" x="78" y="522" font-size="20">DNS: a resolver finds the owner of the name and returns an IP address.</text>
+<text class="tx e2" x="78" y="522" font-size="20">IP + port: connect to port 443, then set up an encrypted TLS tunnel.</text>
+<text class="tx e3" x="78" y="522" font-size="20">Router: each hop reads the destination IP and forwards the packet.</text>
+<text class="tx e4" x="78" y="522" font-size="20">Firewall: rules allow port 443 and drop everything else.</text>
+<text class="tx e5" x="78" y="522" font-size="20">Load balancer: picks a healthy server using health checks.</text>
+<text class="tx e6" x="78" y="522" font-size="20">Server: the app receives the order, validates it, and saves it.</text>
+<text class="tx e7" x="78" y="522" font-size="20">The server builds a reply: “200 OK, order received”.</text>
+<text class="tx e8" x="78" y="522" font-size="20">The response retraces the path back over the same encrypted connection.</text>
+<text class="tx e9" x="78" y="522" font-size="20">Your phone shows “Order received!” in a fraction of a second.</text>
+</svg>

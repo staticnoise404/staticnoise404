@@ -143,6 +143,18 @@ An interactive, browser-local system design lab for exploring **load-balancing a
 
 ---
 
+### 🌐 How a request travels across a network
+
+<p align="center">
+  <a href="https://github.com/staticnoise404/staticnoise404/blob/main/assets/networking-guide.svg">
+    <img src="assets/networking-banner.svg" alt="Animated: a request travels from a phone through DNS, IP and port, router, firewall and load balancer to the servers, and the response comes back" width="100%"/>
+  </a>
+</p>
+
+<p align="center"><strong><a href="https://github.com/staticnoise404/staticnoise404/blob/main/assets/networking-guide.svg">OPEN THE FULL VISUAL GUIDE →</a></strong> &nbsp;·&nbsp; DNS, TLS, load balancer health checks and a troubleshooting table</p>
+
+---
+
 ### 🧭 Engineering approach
 
 | | |
