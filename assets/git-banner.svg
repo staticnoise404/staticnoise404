@@ -1,144 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 690" role="img" aria-labelledby="title desc">
-<title id="title">21 Git commands for everyday development</title>
-<desc id="desc">A horizontal three-row reference showing all 21 Git commands, what each does, and an example command.</desc>
-<defs>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#080d14"/><stop offset="1" stop-color="#101b2a"/></linearGradient>
- <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity=".35"/></filter>
-</defs>
-<style>
- text{font-family:Consolas,Menlo,monospace;fill:#e6edf3}
- .heading{font-family:Arial,Helvetica,sans-serif;font-weight:800}
- .muted{font-family:Arial,Helvetica,sans-serif;fill:#9aa6b6}
- .cmd{font-size:15px;font-weight:700}
- .desc{font-family:Arial,Helvetica,sans-serif;font-size:11.5px;fill:#b8c4d2}
- .example{font-size:10.5px;fill:#d5e3f2}
-</style>
-<rect width="1200" height="690" rx="18" fill="url(#bg)" stroke="#263548"/>
-<text class="heading" x="28" y="43" font-size="29">Git in 21 commands</text>
-<text class="muted" x="29" y="68" font-size="13">A practical pocket guide · command, purpose and example · grouped by workflow</text><text x="23" y="92" font-size="11" font-weight="700" style="fill:#4ade80;letter-spacing:1.2px">START · SAVE · SYNC</text><g filter="url(#shadow)"><rect x="23" y="104" width="158" height="164" rx="10" fill="#111b28" stroke="#2b3b4e"/>
-  <rect x="23" y="104" width="158" height="3" rx="1.5" fill="#4ade80"/>
-  <text class="cmd" x="34" y="132" style="fill:#4ade80">git init</text>
-  <text class="desc" x="34" y="158">Create a local repository</text>
-  <rect x="31" y="208" width="142" height="43" rx="6" fill="#080e16" stroke="#4ade80" stroke-opacity=".32"/>
-  <text class="example" x="37" y="225">git init</text>
-  </g><g filter="url(#shadow)"><rect x="189" y="104" width="158" height="164" rx="10" fill="#111b28" stroke="#2b3b4e"/>
-  <rect x="189" y="104" width="158" height="3" rx="1.5" fill="#4ade80"/>
-  <text class="cmd" x="200" y="132" style="fill:#4ade80">git clone</text>
-  <text class="desc" x="200" y="158">Copy a remote repository</text>
-  <rect x="197" y="208" width="142" height="43" rx="6" fill="#080e16" stroke="#4ade80" stroke-opacity=".32"/>
-  <text class="example" x="203" y="225">git clone &lt;url&gt;</text>
-  </g><g filter="url(#shadow)"><rect x="355" y="104" width="158" height="164" rx="10" fill="#111b28" stroke="#2b3b4e"/>
-  <rect x="355" y="104" width="158" height="3" rx="1.5" fill="#4ade80"/>
-  <text class="cmd" x="366" y="132" style="fill:#4ade80">git status</text>
-  <text class="desc" x="366" y="158">Check working-tree changes</text>
-  <rect x="363" y="208" width="142" height="43" rx="6" fill="#080e16" stroke="#4ade80" stroke-opacity=".32"/>
-  <text class="example" x="369" y="225">git status</text>
-  </g><g filter="url(#shadow)"><rect x="521" y="104" width="158" height="164" rx="10" fill="#111b28" stroke="#2b3b4e"/>
-  <rect x="521" y="104" width="158" height="3" rx="1.5" fill="#4ade80"/>
-  <text class="cmd" x="532" y="132" style="fill:#4ade80">git add</text>
-  <text class="desc" x="532" y="158">Stage selected changes</text>
-  <rect x="529" y="208" width="142" height="43" rx="6" fill="#080e16" stroke="#4ade80" stroke-opacity=".32"/>
-  <text class="example" x="535" y="225">git add .</text>
-  </g><g filter="url(#shadow)"><rect x="687" y="104" width="158" height="164" rx="10" fill="#111b28" stroke="#2b3b4e"/>
-  <rect x="687" y="104" width="158" height="3" rx="1.5" fill="#4ade80"/>
-  <text class="cmd" x="698" y="132" style="fill:#4ade80">git commit</text>
-  <text class="desc" x="698" y="158">Save a snapshot</text>
-  <rect x="695" y="208" width="142" height="43" rx="6" fill="#080e16" stroke="#4ade80" stroke-opacity=".32"/>
-  <text class="example" x="701" y="225">git commit -m &quot;message&quot;</text>
-  </g><g filter="url(#shadow)"><rect x="853" y="104" width="158" height="164" rx="10" fill="#111b28" stroke="#2b3b4e"/>
-  <rect x="853" y="104" width="158" height="3" rx="1.5" fill="#4ade80"/>
-  <text class="cmd" x="864" y="132" style="fill:#4ade80">git push</text>
-  <text class="desc" x="864" y="158">Upload local commits</text>
-  <rect x="861" y="208" width="142" height="43" rx="6" fill="#080e16" stroke="#4ade80" stroke-opacity=".32"/>
-  <text class="example" x="867" y="225">git push origin main</text>
-  </g><g filter="url(#shadow)"><rect x="1019" y="104" width="158" height="164" rx="10" fill="#111b28" stroke="#2b3b4e"/>
-  <rect x="1019" y="104" width="158" height="3" rx="1.5" fill="#4ade80"/>
-  <text class="cmd" x="1030" y="132" style="fill:#4ade80">git pull</text>
-  <text class="desc" x="1030" y="158">Fetch and merge updates</text>
-  <rect x="1027" y="208" width="142" height="43" rx="6" fill="#080e16" stroke="#4ade80" stroke-opacity=".32"/>
-  <text class="example" x="1033" y="225">git pull origin main</text>
-  </g><text x="23" y="276" font-size="11" font-weight="700" style="fill:#fb923c;letter-spacing:1.2px">BRANCH · COLLABORATE</text><g filter="url(#shadow)"><rect x="23" y="288" width="158" height="164" rx="10" fill="#111b28" stroke="#2b3b4e"/>
-  <rect x="23" y="288" width="158" height="3" rx="1.5" fill="#fb923c"/>
-  <text class="cmd" x="34" y="316" style="fill:#fb923c">git branch</text>
-  <text class="desc" x="34" y="342">List or create branches</text>
-  <rect x="31" y="392" width="142" height="43" rx="6" fill="#080e16" stroke="#fb923c" stroke-opacity=".32"/>
-  <text class="example" x="37" y="409">git branch feature/name</text>
-  </g><g filter="url(#shadow)"><rect x="189" y="288" width="158" height="164" rx="10" fill="#111b28" stroke="#2b3b4e"/>
-  <rect x="189" y="288" width="158" height="3" rx="1.5" fill="#fb923c"/>
-  <text class="cmd" x="200" y="316" style="fill:#fb923c">git switch</text>
-  <text class="desc" x="200" y="342">Change current branch</text>
-  <rect x="197" y="392" width="142" height="43" rx="6" fill="#080e16" stroke="#fb923c" stroke-opacity=".32"/>
-  <text class="example" x="203" y="409">git switch feature/name</text>
-  </g><g filter="url(#shadow)"><rect x="355" y="288" width="158" height="164" rx="10" fill="#111b28" stroke="#2b3b4e"/>
-  <rect x="355" y="288" width="158" height="3" rx="1.5" fill="#fb923c"/>
-  <text class="cmd" x="366" y="316" style="fill:#fb923c">git merge</text>
-  <text class="desc" x="366" y="342">Merge a branch here</text>
-  <rect x="363" y="392" width="142" height="43" rx="6" fill="#080e16" stroke="#fb923c" stroke-opacity=".32"/>
-  <text class="example" x="369" y="409">git merge feature/name</text>
-  </g><g filter="url(#shadow)"><rect x="521" y="288" width="158" height="164" rx="10" fill="#111b28" stroke="#2b3b4e"/>
-  <rect x="521" y="288" width="158" height="3" rx="1.5" fill="#fb923c"/>
-  <text class="cmd" x="532" y="316" style="fill:#fb923c">git fetch</text>
-  <text class="desc" x="532" y="342">Download updates; don't merge</text>
-  <rect x="529" y="392" width="142" height="43" rx="6" fill="#080e16" stroke="#fb923c" stroke-opacity=".32"/>
-  <text class="example" x="535" y="409">git fetch origin</text>
-  </g><g filter="url(#shadow)"><rect x="687" y="288" width="158" height="164" rx="10" fill="#111b28" stroke="#2b3b4e"/>
-  <rect x="687" y="288" width="158" height="3" rx="1.5" fill="#fb923c"/>
-  <text class="cmd" x="698" y="316" style="fill:#fb923c">git remote</text>
-  <text class="desc" x="698" y="342">Manage remote connections</text>
-  <rect x="695" y="392" width="142" height="43" rx="6" fill="#080e16" stroke="#fb923c" stroke-opacity=".32"/>
-  <text class="example" x="701" y="409">git remote -v</text>
-  </g><g filter="url(#shadow)"><rect x="853" y="288" width="158" height="164" rx="10" fill="#111b28" stroke="#2b3b4e"/>
-  <rect x="853" y="288" width="158" height="3" rx="1.5" fill="#fb923c"/>
-  <text class="cmd" x="864" y="316" style="fill:#fb923c">git rebase</text>
-  <text class="desc" x="864" y="342">Replay commits on a new base</text>
-  <rect x="861" y="392" width="142" height="43" rx="6" fill="#080e16" stroke="#fb923c" stroke-opacity=".32"/>
-  <text class="example" x="867" y="409">git rebase main</text>
-  </g><g filter="url(#shadow)"><rect x="1019" y="288" width="158" height="164" rx="10" fill="#111b28" stroke="#2b3b4e"/>
-  <rect x="1019" y="288" width="158" height="3" rx="1.5" fill="#fb923c"/>
-  <text class="cmd" x="1030" y="316" style="fill:#fb923c">git cherry-pick</text>
-  <text class="desc" x="1030" y="342">Apply one chosen commit</text>
-  <rect x="1027" y="392" width="142" height="43" rx="6" fill="#080e16" stroke="#fb923c" stroke-opacity=".32"/>
-  <text class="example" x="1033" y="409">git cherry-pick &lt;hash&gt;</text>
-  </g><text x="23" y="460" font-size="11" font-weight="700" style="fill:#60a5fa;letter-spacing:1.2px">INSPECT · TEMPORARY WORK · UNDO</text><g filter="url(#shadow)"><rect x="23" y="472" width="158" height="164" rx="10" fill="#111b28" stroke="#2b3b4e"/>
-  <rect x="23" y="472" width="158" height="3" rx="1.5" fill="#60a5fa"/>
-  <text class="cmd" x="34" y="500" style="fill:#60a5fa">git diff</text>
-  <text class="desc" x="34" y="526">See unstaged line changes</text>
-  <rect x="31" y="576" width="142" height="43" rx="6" fill="#080e16" stroke="#60a5fa" stroke-opacity=".32"/>
-  <text class="example" x="37" y="593">git diff</text>
-  </g><g filter="url(#shadow)"><rect x="189" y="472" width="158" height="164" rx="10" fill="#111b28" stroke="#2b3b4e"/>
-  <rect x="189" y="472" width="158" height="3" rx="1.5" fill="#60a5fa"/>
-  <text class="cmd" x="200" y="500" style="fill:#60a5fa">git log</text>
-  <text class="desc" x="200" y="526">Read commit history</text>
-  <rect x="197" y="576" width="142" height="43" rx="6" fill="#080e16" stroke="#60a5fa" stroke-opacity=".32"/>
-  <text class="example" x="203" y="593">git log --oneline</text>
-  </g><g filter="url(#shadow)"><rect x="355" y="472" width="158" height="164" rx="10" fill="#111b28" stroke="#2b3b4e"/>
-  <rect x="355" y="472" width="158" height="3" rx="1.5" fill="#60a5fa"/>
-  <text class="cmd" x="366" y="500" style="fill:#60a5fa">git stash</text>
-  <text class="desc" x="366" y="526">Temporarily shelve changes</text>
-  <rect x="363" y="576" width="142" height="43" rx="6" fill="#080e16" stroke="#60a5fa" stroke-opacity=".32"/>
-  <text class="example" x="369" y="593">git stash push -m &quot;wip&quot;</text>
-  </g><g filter="url(#shadow)"><rect x="521" y="472" width="158" height="164" rx="10" fill="#111b28" stroke="#2b3b4e"/>
-  <rect x="521" y="472" width="158" height="3" rx="1.5" fill="#60a5fa"/>
-  <text class="cmd" x="532" y="500" style="fill:#60a5fa">git restore</text>
-  <text class="desc" x="532" y="526">Discard file working changes</text>
-  <rect x="529" y="576" width="142" height="43" rx="6" fill="#080e16" stroke="#60a5fa" stroke-opacity=".32"/>
-  <text class="example" x="535" y="593">git restore &lt;file&gt;</text>
-  </g><g filter="url(#shadow)"><rect x="687" y="472" width="158" height="164" rx="10" fill="#111b28" stroke="#2b3b4e"/>
-  <rect x="687" y="472" width="158" height="3" rx="1.5" fill="#60a5fa"/>
-  <text class="cmd" x="698" y="500" style="fill:#60a5fa">git reset</text>
-  <text class="desc" x="698" y="526">Move HEAD / unstage changes</text>
-  <rect x="695" y="576" width="142" height="43" rx="6" fill="#080e16" stroke="#60a5fa" stroke-opacity=".32"/>
-  <text class="example" x="701" y="593">git reset --soft HEAD~1</text>
-  </g><g filter="url(#shadow)"><rect x="853" y="472" width="158" height="164" rx="10" fill="#111b28" stroke="#2b3b4e"/>
-  <rect x="853" y="472" width="158" height="3" rx="1.5" fill="#60a5fa"/>
-  <text class="cmd" x="864" y="500" style="fill:#60a5fa">git revert</text>
-  <text class="desc" x="864" y="526">Undo with a new commit</text>
-  <rect x="861" y="576" width="142" height="43" rx="6" fill="#080e16" stroke="#60a5fa" stroke-opacity=".32"/>
-  <text class="example" x="867" y="593">git revert &lt;hash&gt;</text>
-  </g><g filter="url(#shadow)"><rect x="1019" y="472" width="158" height="164" rx="10" fill="#111b28" stroke="#2b3b4e"/>
-  <rect x="1019" y="472" width="158" height="3" rx="1.5" fill="#60a5fa"/>
-  <text class="cmd" x="1030" y="500" style="fill:#60a5fa">git tag</text>
-  <text class="desc" x="1030" y="526">Mark a release commit</text>
-  <rect x="1027" y="576" width="142" height="43" rx="6" fill="#080e16" stroke="#60a5fa" stroke-opacity=".32"/>
-  <text class="example" x="1033" y="593">git tag v1.0</text>
-  </g><text class="muted" x="28" y="674" font-size="10.5">Tip: run git status often. Review changes before committing; be careful with restore and reset.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" role="img" aria-labelledby="t d"><title id="t">Git in 21 commands, explained simply</title><desc id="d">Animated banner with a commit graph and the 21 everyday git commands grouped by purpose. Links to the full animated guide.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#111c2b"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<style>text{font-family:Consolas,Menlo,monospace;fill:#e6edf3}.h{font-family:Arial,Helvetica,sans-serif;font-weight:800}.s{font-family:Arial,Helvetica,sans-serif;fill:#9aa6b6}</style>
+<rect width="1200" height="280" rx="16" fill="url(#bg)" stroke="#232e3d"/>
+<text class="h" x="40" y="68" font-size="38">Git in 21 commands</text><text class="s" x="40" y="98" font-size="17">Plain definition, a funny analogy, a real example and a tip for each. Click to open the full animated guide.</text>
+<line x1="40" y1="150" x2="1160" y2="150" stroke="#2b3a4d" stroke-width="3" stroke-linecap="round"/>
+<circle cx="60" cy="150" r="7" fill="#0d1117" stroke="#6b8399" stroke-width="2"/>
+<circle cx="210" cy="150" r="7" fill="#0d1117" stroke="#6b8399" stroke-width="2"/>
+<circle cx="360" cy="150" r="7" fill="#0d1117" stroke="#6b8399" stroke-width="2"/>
+<circle cx="510" cy="150" r="7" fill="#0d1117" stroke="#6b8399" stroke-width="2"/>
+<circle cx="660" cy="150" r="7" fill="#0d1117" stroke="#6b8399" stroke-width="2"/>
+<circle cx="810" cy="150" r="7" fill="#0d1117" stroke="#6b8399" stroke-width="2"/>
+<circle cx="960" cy="150" r="7" fill="#0d1117" stroke="#6b8399" stroke-width="2"/>
+<circle cx="1110" cy="150" r="7" fill="#0d1117" stroke="#6b8399" stroke-width="2"/>
+<path d="M210 150 C240 150 240 126 270 126 H450 C480 126 480 150 510 150" fill="none" stroke="#fb923c" stroke-width="3" stroke-dasharray="520" stroke-dashoffset="520"><animate attributeName="stroke-dashoffset" values="520;0;0;520" keyTimes="0;.5;.9;1" dur="8s" repeatCount="indefinite"/></path>
+<circle r="8" fill="#22d3ee" filter="url(#glow)"><animate attributeName="cx" values="40;1160" dur="8s" repeatCount="indefinite"/><animate attributeName="cy" values="150;150" dur="8s" repeatCount="indefinite"/></circle>
+<text x="40" y="205" font-size="13" font-weight="700" style="fill:#3fb950">START</text>
+<rect x="94" y="188" width="51" height="26" rx="13" fill="#3fb950" fill-opacity=".12" stroke="#3fb950" stroke-opacity=".5"/><text x="120" y="205" font-size="13" text-anchor="middle">init</text>
+<rect x="150" y="188" width="59" height="26" rx="13" fill="#3fb950" fill-opacity=".12" stroke="#3fb950" stroke-opacity=".5"/><text x="180" y="205" font-size="13" text-anchor="middle">clone</text>
+<rect x="214" y="188" width="67" height="26" rx="13" fill="#3fb950" fill-opacity=".12" stroke="#3fb950" stroke-opacity=".5"/><text x="248" y="205" font-size="13" text-anchor="middle">status</text>
+<text x="300.0" y="205" font-size="13" font-weight="700" style="fill:#79c0ff">SAVE</text>
+<rect x="346" y="188" width="43" height="26" rx="13" fill="#79c0ff" fill-opacity=".12" stroke="#79c0ff" stroke-opacity=".5"/><text x="368" y="205" font-size="13" text-anchor="middle">add</text>
+<rect x="394" y="188" width="67" height="26" rx="13" fill="#79c0ff" fill-opacity=".12" stroke="#79c0ff" stroke-opacity=".5"/><text x="428" y="205" font-size="13" text-anchor="middle">commit</text>
+<text x="480.2" y="205" font-size="13" font-weight="700" style="fill:#79c0ff">SHARE</text>
+<rect x="534" y="188" width="51" height="26" rx="13" fill="#79c0ff" fill-opacity=".12" stroke="#79c0ff" stroke-opacity=".5"/><text x="560" y="205" font-size="13" text-anchor="middle">push</text>
+<rect x="590" y="188" width="51" height="26" rx="13" fill="#79c0ff" fill-opacity=".12" stroke="#79c0ff" stroke-opacity=".5"/><text x="616" y="205" font-size="13" text-anchor="middle">pull</text>
+<rect x="647" y="188" width="59" height="26" rx="13" fill="#79c0ff" fill-opacity=".12" stroke="#79c0ff" stroke-opacity=".5"/><text x="676" y="205" font-size="13" text-anchor="middle">fetch</text>
+<rect x="711" y="188" width="67" height="26" rx="13" fill="#79c0ff" fill-opacity=".12" stroke="#79c0ff" stroke-opacity=".5"/><text x="744" y="205" font-size="13" text-anchor="middle">remote</text>
+<text x="40" y="249" font-size="13" font-weight="700" style="fill:#fb923c">BRANCH</text>
+<rect x="102" y="232" width="67" height="26" rx="13" fill="#fb923c" fill-opacity=".12" stroke="#fb923c" stroke-opacity=".5"/><text x="135" y="249" font-size="13" text-anchor="middle">branch</text>
+<rect x="174" y="232" width="67" height="26" rx="13" fill="#fb923c" fill-opacity=".12" stroke="#fb923c" stroke-opacity=".5"/><text x="207" y="249" font-size="13" text-anchor="middle">switch</text>
+<rect x="246" y="232" width="59" height="26" rx="13" fill="#fb923c" fill-opacity=".12" stroke="#fb923c" stroke-opacity=".5"/><text x="275" y="249" font-size="13" text-anchor="middle">merge</text>
+<rect x="310" y="232" width="67" height="26" rx="13" fill="#fb923c" fill-opacity=".12" stroke="#fb923c" stroke-opacity=".5"/><text x="343" y="249" font-size="13" text-anchor="middle">rebase</text>
+<rect x="381" y="232" width="106" height="26" rx="13" fill="#fb923c" fill-opacity=".12" stroke="#fb923c" stroke-opacity=".5"/><text x="434" y="249" font-size="13" text-anchor="middle">cherry-pick</text>
+<rect x="492" y="232" width="43" height="26" rx="13" fill="#fb923c" fill-opacity=".12" stroke="#fb923c" stroke-opacity=".5"/><text x="514" y="249" font-size="13" text-anchor="middle">tag</text>
+<text x="554.6" y="249" font-size="13" font-weight="700" style="fill:#22d3ee">INSPECT</text>
+<rect x="625" y="232" width="51" height="26" rx="13" fill="#22d3ee" fill-opacity=".12" stroke="#22d3ee" stroke-opacity=".5"/><text x="650" y="249" font-size="13" text-anchor="middle">diff</text>
+<rect x="681" y="232" width="43" height="26" rx="13" fill="#22d3ee" fill-opacity=".12" stroke="#22d3ee" stroke-opacity=".5"/><text x="703" y="249" font-size="13" text-anchor="middle">log</text>
+<text x="743.2" y="249" font-size="13" font-weight="700" style="fill:#f472b6">UNDO</text>
+<rect x="789" y="232" width="59" height="26" rx="13" fill="#f472b6" fill-opacity=".12" stroke="#f472b6" stroke-opacity=".5"/><text x="819" y="249" font-size="13" text-anchor="middle">stash</text>
+<rect x="853" y="232" width="75" height="26" rx="13" fill="#f472b6" fill-opacity=".12" stroke="#f472b6" stroke-opacity=".5"/><text x="890" y="249" font-size="13" text-anchor="middle">restore</text>
+<rect x="933" y="232" width="59" height="26" rx="13" fill="#f472b6" fill-opacity=".12" stroke="#f472b6" stroke-opacity=".5"/><text x="962" y="249" font-size="13" text-anchor="middle">reset</text>
+<rect x="997" y="232" width="67" height="26" rx="13" fill="#f472b6" fill-opacity=".12" stroke="#f472b6" stroke-opacity=".5"/><text x="1030" y="249" font-size="13" text-anchor="middle">revert</text>
+</svg>
