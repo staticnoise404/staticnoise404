@@ -159,7 +159,318 @@ An interactive, browser-local system design lab for exploring **load-balancing a
   <img src="assets/git-carousel.svg" alt="Animated slideshow of 21 everyday git commands: init, clone, status, add, commit, push, pull, fetch, remote, branch, switch, merge, rebase, cherry-pick, tag, diff, log, stash, restore, reset and revert. Each has a definition, a funny analogy, an example and a tip." width="100%"/>
 </p>
 
-<p align="center"><sub>Auto-plays through all 21 commands · <a href="assets/git-guide.svg">see them all on one page</a></sub></p>
+<p align="center"><sub>Auto-plays slowly through all 21 commands (about 10 seconds each). Want to choose one yourself? Open the list below.</sub></p>
+
+<details>
+<summary><b>Pick a command</b> (click any one to read it)</summary>
+
+**🟢 Start**
+
+<details><summary><code>git init</code> &nbsp;·&nbsp; start a repo</summary>
+
+Turns the current folder into a Git repository.
+
+> ≈ New notebook: your folder now has a memory.
+
+```bash
+git init
+```
+
+<sub>Tip: run it once per project.</sub>
+
+</details>
+
+<details><summary><code>git clone</code> &nbsp;·&nbsp; copy a repo</summary>
+
+Downloads a full copy of a remote repo, with history.
+
+> ≈ Photocopying a friend's notebook, mistakes included.
+
+```bash
+git clone <url>
+```
+
+<sub>Tip: it creates the folder.</sub>
+
+</details>
+
+<details><summary><code>git status</code> &nbsp;·&nbsp; what changed?</summary>
+
+Shows changed, staged and untracked files.
+
+> ≈ "What did I mess with?" Git lists the damage.
+
+```bash
+git status
+```
+
+<sub>Tip: run it before commits.</sub>
+
+</details>
+
+**💾 Save**
+
+<details><summary><code>git add</code> &nbsp;·&nbsp; stage a change</summary>
+
+Moves changes into the staging area for next commit.
+
+> ≈ Putting items in your shopping basket.
+
+```bash
+git add src/app.py
+```
+
+<sub>Tip: git add . stages all.</sub>
+
+</details>
+
+<details><summary><code>git commit</code> &nbsp;·&nbsp; save a snapshot</summary>
+
+Saves staged changes as a snapshot in local history.
+
+> ≈ Paying and keeping the receipt for each purchase.
+
+```bash
+git commit -m "add login"
+```
+
+<sub>Tip: small, clear messages.</sub>
+
+</details>
+
+**🔵 Share**
+
+<details><summary><code>git push</code> &nbsp;·&nbsp; send commits</summary>
+
+Uploads your local commits to the remote repository.
+
+> ≈ Posting homework to the class group.
+
+```bash
+git push origin main
+```
+
+<sub>Tip: pull first, then push.</sub>
+
+</details>
+
+<details><summary><code>git pull</code> &nbsp;·&nbsp; get commits</summary>
+
+Fetches remote changes and merges them into your branch.
+
+> ≈ Grabbing what everyone else posted, and merging it.
+
+```bash
+git pull origin main
+```
+
+<sub>Tip: commit your work first.</sub>
+
+</details>
+
+<details><summary><code>git fetch</code> &nbsp;·&nbsp; download, don't merge</summary>
+
+Downloads remote updates without changing your files.
+
+> ≈ Peeking at the group chat without opening files.
+
+```bash
+git fetch origin
+```
+
+<sub>Tip: safe, never edits files.</sub>
+
+</details>
+
+<details><summary><code>git remote</code> &nbsp;·&nbsp; link to a server</summary>
+
+Manages the server links (like origin) for your repo.
+
+> ≈ Your contact list for servers.
+
+```bash
+git remote add origin <url>
+```
+
+<sub>Tip: -v lists all remotes.</sub>
+
+</details>
+
+**🟠 Branch**
+
+<details><summary><code>git branch</code> &nbsp;·&nbsp; a new line of work</summary>
+
+Creates or lists branches: separate lines of work.
+
+> ≈ A parallel universe for crazy ideas.
+
+```bash
+git branch feature/login
+```
+
+<sub>Tip: name it feature/login.</sub>
+
+</details>
+
+<details><summary><code>git switch</code> &nbsp;·&nbsp; move to a branch</summary>
+
+Moves you to another branch to work there.
+
+> ≈ Walking through the door to another universe.
+
+```bash
+git switch feature/login
+```
+
+<sub>Tip: -c creates + switches.</sub>
+
+</details>
+
+<details><summary><code>git merge</code> &nbsp;·&nbsp; join two lines of work</summary>
+
+Combines another branch's commits into your current one.
+
+> ≈ Joining the universes. Same line edited twice = panic.
+
+```bash
+git merge feature/login
+```
+
+<sub>Conflict? Fix, add, commit.</sub>
+
+</details>
+
+<details><summary><code>git rebase</code> &nbsp;·&nbsp; replay on a new base</summary>
+
+Replays your commits on top of another base commit.
+
+> ≈ Rewriting history so you started from the newest base.
+
+```bash
+git rebase main
+```
+
+<sub>⚠️ never on shared branches!</sub>
+
+</details>
+
+<details><summary><code>git cherry-pick</code> &nbsp;·&nbsp; copy one commit</summary>
+
+Applies one chosen commit onto your current branch.
+
+> ≈ Stealing one cherry from another branch.
+
+```bash
+git cherry-pick a1b2c3d
+```
+
+<sub>Tip: needs the commit hash.</sub>
+
+</details>
+
+<details><summary><code>git tag</code> &nbsp;·&nbsp; mark a release</summary>
+
+Names a specific commit, usually a release like v1.0.
+
+> ≈ A flag planted on a special moment.
+
+```bash
+git tag v1.0
+```
+
+<sub>Tip: git push --tags shares it.</sub>
+
+</details>
+
+**🔎 Inspect**
+
+<details><summary><code>git diff</code> &nbsp;·&nbsp; see the changes</summary>
+
+Shows line-by-line changes that aren't committed yet.
+
+> ≈ Spot-the-difference game: red out, green in.
+
+```bash
+git diff
+```
+
+<sub>Tip: --staged = staged only.</sub>
+
+</details>
+
+<details><summary><code>git log</code> &nbsp;·&nbsp; view history</summary>
+
+Lists past commits with author, date and message.
+
+> ≈ The diary of your project. One entry per commit.
+
+```bash
+git log --oneline
+```
+
+<sub>Tip: --oneline = short view.</sub>
+
+</details>
+
+**🩷 Undo**
+
+<details><summary><code>git stash</code> &nbsp;·&nbsp; shelve work for later</summary>
+
+Temporarily saves uncommitted changes and cleans your tree.
+
+> ≈ Shoving mess in a drawer when a guest arrives.
+
+```bash
+git stash push -m wip
+```
+
+<sub>Tip: git stash list shows all.</sub>
+
+</details>
+
+<details><summary><code>git restore</code> &nbsp;·&nbsp; discard changes</summary>
+
+Discards changes in a file, back to the last commit.
+
+> ≈ "Forget I touched this." Back to the last saved copy.
+
+```bash
+git restore app.py
+```
+
+<sub>⚠️ unsaved changes are lost!</sub>
+
+</details>
+
+<details><summary><code>git reset</code> &nbsp;·&nbsp; move back in time</summary>
+
+Moves the branch pointer to an earlier commit.
+
+> ≈ A time machine to an older commit.
+
+```bash
+git reset --soft HEAD~1
+```
+
+<sub>⚠️ --hard deletes changes!</sub>
+
+</details>
+
+<details><summary><code>git revert</code> &nbsp;·&nbsp; undo with a new commit</summary>
+
+Creates a new commit that undoes an earlier commit.
+
+> ≈ The polite undo: adds an "oops" commit.
+
+```bash
+git revert a1b2c3d
+```
+
+<sub>Tip: safe on shared branches.</sub>
+
+</details>
+
+</details>
 
 ---
 
