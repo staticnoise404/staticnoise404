@@ -156,12 +156,10 @@ An interactive, browser-local system design lab for exploring **load-balancing a
 ### 🔀 Git in 21 commands, explained simply
 
 <p align="center">
-  <a href="https://github.com/staticnoise404/staticnoise404/blob/main/assets/git-guide.svg">
-    <img src="assets/git-banner.svg" alt="Git in 21 commands: init, clone, status, add, commit, push, pull, fetch, remote, branch, switch, merge, rebase, cherry-pick, tag, diff, log, stash, restore, reset and revert, grouped by purpose" width="100%"/>
-  </a>
+  <img src="assets/git-carousel.svg" alt="Animated slideshow of 21 everyday git commands: init, clone, status, add, commit, push, pull, fetch, remote, branch, switch, merge, rebase, cherry-pick, tag, diff, log, stash, restore, reset and revert. Each has a definition, a funny analogy, an example and a tip." width="100%"/>
 </p>
 
-<p align="center"><strong><a href="https://github.com/staticnoise404/staticnoise404/blob/main/assets/git-guide.svg">OPEN THE FULL ANIMATED GUIDE →</a></strong></p>
+<p align="center"><sub>Auto-plays through all 21 commands · <a href="assets/git-guide.svg">see them all on one page</a></sub></p>
 
 ---
 
