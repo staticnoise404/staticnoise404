@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" role="img" aria-labelledby="t d"><title id="t">Git in 21 commands, explained simply</title><desc id="d">Animated banner with a commit graph and the 21 everyday git commands grouped by purpose. Links to the full animated guide.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#111c2b"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<style>text{font-family:Consolas,Menlo,monospace;fill:#e6edf3}.h{font-family:Arial,Helvetica,sans-serif;font-weight:800}.s{font-family:Arial,Helvetica,sans-serif;fill:#9aa6b6}</style>
+<rect width="1200" height="280" rx="16" fill="url(#bg)" stroke="#232e3d"/>
+<text class="h" x="40" y="68" font-size="38">Git in 21 commands</text><text class="s" x="40" y="98" font-size="17">Plain definition, a funny analogy, a real example and a tip for each. Click to open the full animated guide.</text>
+<line x1="40" y1="150" x2="1160" y2="150" stroke="#2b3a4d" stroke-width="3" stroke-linecap="round"/>
+<circle cx="60" cy="150" r="7" fill="#0d1117" stroke="#6b8399" stroke-width="2"/>
+<circle cx="210" cy="150" r="7" fill="#0d1117" stroke="#6b8399" stroke-width="2"/>
+<circle cx="360" cy="150" r="7" fill="#0d1117" stroke="#6b8399" stroke-width="2"/>
+<circle cx="510" cy="150" r="7" fill="#0d1117" stroke="#6b8399" stroke-width="2"/>
+<circle cx="660" cy="150" r="7" fill="#0d1117" stroke="#6b8399" stroke-width="2"/>
+<circle cx="810" cy="150" r="7" fill="#0d1117" stroke="#6b8399" stroke-width="2"/>
+<circle cx="960" cy="150" r="7" fill="#0d1117" stroke="#6b8399" stroke-width="2"/>
+<circle cx="1110" cy="150" r="7" fill="#0d1117" stroke="#6b8399" stroke-width="2"/>
+<path d="M210 150 C240 150 240 126 270 126 H450 C480 126 480 150 510 150" fill="none" stroke="#fb923c" stroke-width="3" stroke-dasharray="520" stroke-dashoffset="520"><animate attributeName="stroke-dashoffset" values="520;0;0;520" keyTimes="0;.5;.9;1" dur="8s" repeatCount="indefinite"/></path>
+<circle r="8" fill="#22d3ee" filter="url(#glow)"><animate attributeName="cx" values="40;1160" dur="8s" repeatCount="indefinite"/><animate attributeName="cy" values="150;150" dur="8s" repeatCount="indefinite"/></circle>
+<text x="40" y="205" font-size="13" font-weight="700" style="fill:#3fb950">START</text>
+<rect x="94" y="188" width="51" height="26" rx="13" fill="#3fb950" fill-opacity=".12" stroke="#3fb950" stroke-opacity=".5"/><text x="120" y="205" font-size="13" text-anchor="middle">init</text>
+<rect x="150" y="188" width="59" height="26" rx="13" fill="#3fb950" fill-opacity=".12" stroke="#3fb950" stroke-opacity=".5"/><text x="180" y="205" font-size="13" text-anchor="middle">clone</text>
+<rect x="214" y="188" width="67" height="26" rx="13" fill="#3fb950" fill-opacity=".12" stroke="#3fb950" stroke-opacity=".5"/><text x="248" y="205" font-size="13" text-anchor="middle">status</text>
+<text x="300.0" y="205" font-size="13" font-weight="700" style="fill:#79c0ff">SAVE</text>
+<rect x="346" y="188" width="43" height="26" rx="13" fill="#79c0ff" fill-opacity=".12" stroke="#79c0ff" stroke-opacity=".5"/><text x="368" y="205" font-size="13" text-anchor="middle">add</text>
+<rect x="394" y="188" width="67" height="26" rx="13" fill="#79c0ff" fill-opacity=".12" stroke="#79c0ff" stroke-opacity=".5"/><text x="428" y="205" font-size="13" text-anchor="middle">commit</text>
+<text x="480.2" y="205" font-size="13" font-weight="700" style="fill:#79c0ff">SHARE</text>
+<rect x="534" y="188" width="51" height="26" rx="13" fill="#79c0ff" fill-opacity=".12" stroke="#79c0ff" stroke-opacity=".5"/><text x="560" y="205" font-size="13" text-anchor="middle">push</text>
+<rect x="590" y="188" width="51" height="26" rx="13" fill="#79c0ff" fill-opacity=".12" stroke="#79c0ff" stroke-opacity=".5"/><text x="616" y="205" font-size="13" text-anchor="middle">pull</text>
+<rect x="647" y="188" width="59" height="26" rx="13" fill="#79c0ff" fill-opacity=".12" stroke="#79c0ff" stroke-opacity=".5"/><text x="676" y="205" font-size="13" text-anchor="middle">fetch</text>
+<rect x="711" y="188" width="67" height="26" rx="13" fill="#79c0ff" fill-opacity=".12" stroke="#79c0ff" stroke-opacity=".5"/><text x="744" y="205" font-size="13" text-anchor="middle">remote</text>
+<text x="40" y="249" font-size="13" font-weight="700" style="fill:#fb923c">BRANCH</text>
+<rect x="102" y="232" width="67" height="26" rx="13" fill="#fb923c" fill-opacity=".12" stroke="#fb923c" stroke-opacity=".5"/><text x="135" y="249" font-size="13" text-anchor="middle">branch</text>
+<rect x="174" y="232" width="67" height="26" rx="13" fill="#fb923c" fill-opacity=".12" stroke="#fb923c" stroke-opacity=".5"/><text x="207" y="249" font-size="13" text-anchor="middle">switch</text>
+<rect x="246" y="232" width="59" height="26" rx="13" fill="#fb923c" fill-opacity=".12" stroke="#fb923c" stroke-opacity=".5"/><text x="275" y="249" font-size="13" text-anchor="middle">merge</text>
+<rect x="310" y="232" width="67" height="26" rx="13" fill="#fb923c" fill-opacity=".12" stroke="#fb923c" stroke-opacity=".5"/><text x="343" y="249" font-size="13" text-anchor="middle">rebase</text>
+<rect x="381" y="232" width="106" height="26" rx="13" fill="#fb923c" fill-opacity=".12" stroke="#fb923c" stroke-opacity=".5"/><text x="434" y="249" font-size="13" text-anchor="middle">cherry-pick</text>
+<rect x="492" y="232" width="43" height="26" rx="13" fill="#fb923c" fill-opacity=".12" stroke="#fb923c" stroke-opacity=".5"/><text x="514" y="249" font-size="13" text-anchor="middle">tag</text>
+<text x="554.6" y="249" font-size="13" font-weight="700" style="fill:#22d3ee">INSPECT</text>
+<rect x="625" y="232" width="51" height="26" rx="13" fill="#22d3ee" fill-opacity=".12" stroke="#22d3ee" stroke-opacity=".5"/><text x="650" y="249" font-size="13" text-anchor="middle">diff</text>
+<rect x="681" y="232" width="43" height="26" rx="13" fill="#22d3ee" fill-opacity=".12" stroke="#22d3ee" stroke-opacity=".5"/><text x="703" y="249" font-size="13" text-anchor="middle">log</text>
+<text x="743.2" y="249" font-size="13" font-weight="700" style="fill:#f472b6">UNDO</text>
+<rect x="789" y="232" width="59" height="26" rx="13" fill="#f472b6" fill-opacity=".12" stroke="#f472b6" stroke-opacity=".5"/><text x="819" y="249" font-size="13" text-anchor="middle">stash</text>
+<rect x="853" y="232" width="75" height="26" rx="13" fill="#f472b6" fill-opacity=".12" stroke="#f472b6" stroke-opacity=".5"/><text x="890" y="249" font-size="13" text-anchor="middle">restore</text>
+<rect x="933" y="232" width="59" height="26" rx="13" fill="#f472b6" fill-opacity=".12" stroke="#f472b6" stroke-opacity=".5"/><text x="962" y="249" font-size="13" text-anchor="middle">reset</text>
+<rect x="997" y="232" width="67" height="26" rx="13" fill="#f472b6" fill-opacity=".12" stroke="#f472b6" stroke-opacity=".5"/><text x="1030" y="249" font-size="13" text-anchor="middle">revert</text>
+</svg>

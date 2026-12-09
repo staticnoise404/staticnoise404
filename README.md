@@ -153,6 +153,18 @@ An interactive, browser-local system design lab for exploring **load-balancing a
 
 ---
 
+### 🔀 Git in 21 commands, explained simply
+
+<p align="center">
+  <a href="https://github.com/staticnoise404/staticnoise404/blob/main/assets/git-guide.svg">
+    <img src="assets/git-banner.svg" alt="Git in 21 commands: init, clone, status, add, commit, push, pull, fetch, remote, branch, switch, merge, rebase, cherry-pick, tag, diff, log, stash, restore, reset and revert, grouped by purpose" width="100%"/>
+  </a>
+</p>
+
+<p align="center"><strong><a href="https://github.com/staticnoise404/staticnoise404/blob/main/assets/git-guide.svg">OPEN THE FULL ANIMATED GUIDE →</a></strong></p>
+
+---
+
 ### 🧭 Engineering approach
 
 | | |
