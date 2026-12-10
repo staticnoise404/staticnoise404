@@ -159,7 +159,9 @@ An interactive, browser-local system design lab for exploring **load-balancing a
   <img src="assets/git-carousel.svg" alt="Animated slideshow of 21 everyday git commands: init, clone, status, add, commit, push, pull, fetch, remote, branch, switch, merge, rebase, cherry-pick, tag, diff, log, stash, restore, reset and revert. Each has a definition, a funny analogy, an example and a tip." width="100%"/>
 </p>
 
-<p align="center"><sub>Auto-plays slowly through all 21 commands (about 10 seconds each). Want to choose one yourself? Open the list below.</sub></p>
+<p align="center"><strong><a href="https://staticnoise404.github.io/load-balancer-lab/git-guide/">▶ OPEN THE INTERACTIVE VERSION (pause, play, speed, pick any command) →</a></strong></p>
+
+<p align="center"><sub>The picture above auto-plays slowly (about 10 seconds per command). Prefer to read at your own pace? Open the list below.</sub></p>
 
 <details>
 <summary><b>Pick a command</b> (click any one to read it)</summary>
