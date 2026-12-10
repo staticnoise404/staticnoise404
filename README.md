@@ -159,41 +159,54 @@ An interactive, browser-local system design lab for exploring **load-balancing a
   <img src="assets/git-carousel.svg" alt="Animated slideshow of 21 everyday git commands: init, clone, status, add, commit, push, pull, fetch, remote, branch, switch, merge, rebase, cherry-pick, tag, diff, log, stash, restore, reset and revert. Each has a definition, a funny analogy, an example and a tip." width="100%"/>
 </p>
 
-<p align="center"><sub>Plays on its own at a relaxed pace (about 10 seconds per command).</sub></p>
+<p align="center"><strong><a href="https://staticnoise404.github.io/load-balancer-lab/git-guide/">▶ OPEN THE INTERACTIVE VERSION (pause, play, speed, pick any command) →</a></strong></p>
+
+<p align="center"><sub>The picture above auto-plays slowly (about 20 seconds per command). Prefer to read at your own pace? Open the list below.</sub></p>
 
 <details>
-<summary><b>⏱ Change the speed</b> (fast or slow)</summary>
-
-**Fast (about 5 seconds per command)**
-
-<img src="assets/git/carousel-fast.svg" alt="Fast slideshow of 21 git commands, about 5 seconds each" width="100%"/>
-
-**Slow (about 20 seconds per command)**
-
-<img src="assets/git/carousel-slow.svg" alt="Slow slideshow of 21 git commands, about 20 seconds each" width="100%"/>
-
-</details>
-
-<details>
-<summary><b>👆 Pick a command</b> (opens just that one, like pausing on it)</summary>
+<summary><b>Pick a command</b> (click any one to read it)</summary>
 
 **🟢 Start**
 
 <details><summary><code>git init</code> &nbsp;·&nbsp; start a repo</summary>
 
-<img src="assets/git/cmd-init.svg" alt="git init: Turns the current folder into a Git repository. New notebook: your folder now has a memory." width="100%"/>
+Turns the current folder into a Git repository.
+
+> ≈ New notebook: your folder now has a memory.
+
+```bash
+git init
+```
+
+<sub>Tip: run it once per project.</sub>
 
 </details>
 
 <details><summary><code>git clone</code> &nbsp;·&nbsp; copy a repo</summary>
 
-<img src="assets/git/cmd-clone.svg" alt="git clone: Downloads a full copy of a remote repo, with history. Photocopying a friend's notebook, mistakes included." width="100%"/>
+Downloads a full copy of a remote repo, with history.
+
+> ≈ Photocopying a friend's notebook, mistakes included.
+
+```bash
+git clone <url>
+```
+
+<sub>Tip: it creates the folder.</sub>
 
 </details>
 
 <details><summary><code>git status</code> &nbsp;·&nbsp; what changed?</summary>
 
-<img src="assets/git/cmd-status.svg" alt="git status: Shows changed, staged and untracked files. &quot;What did I mess with?&quot; Git lists the damage." width="100%"/>
+Shows changed, staged and untracked files.
+
+> ≈ "What did I mess with?" Git lists the damage.
+
+```bash
+git status
+```
+
+<sub>Tip: run it before commits.</sub>
 
 </details>
 
@@ -201,13 +214,29 @@ An interactive, browser-local system design lab for exploring **load-balancing a
 
 <details><summary><code>git add</code> &nbsp;·&nbsp; stage a change</summary>
 
-<img src="assets/git/cmd-add.svg" alt="git add: Moves changes into the staging area for next commit. Putting items in your shopping basket." width="100%"/>
+Moves changes into the staging area for next commit.
+
+> ≈ Putting items in your shopping basket.
+
+```bash
+git add src/app.py
+```
+
+<sub>Tip: git add . stages all.</sub>
 
 </details>
 
 <details><summary><code>git commit</code> &nbsp;·&nbsp; save a snapshot</summary>
 
-<img src="assets/git/cmd-commit.svg" alt="git commit: Saves staged changes as a snapshot in local history. Paying and keeping the receipt for each purchase." width="100%"/>
+Saves staged changes as a snapshot in local history.
+
+> ≈ Paying and keeping the receipt for each purchase.
+
+```bash
+git commit -m "add login"
+```
+
+<sub>Tip: small, clear messages.</sub>
 
 </details>
 
@@ -215,25 +244,57 @@ An interactive, browser-local system design lab for exploring **load-balancing a
 
 <details><summary><code>git push</code> &nbsp;·&nbsp; send commits</summary>
 
-<img src="assets/git/cmd-push.svg" alt="git push: Uploads your local commits to the remote repository. Posting homework to the class group." width="100%"/>
+Uploads your local commits to the remote repository.
+
+> ≈ Posting homework to the class group.
+
+```bash
+git push origin main
+```
+
+<sub>Tip: pull first, then push.</sub>
 
 </details>
 
 <details><summary><code>git pull</code> &nbsp;·&nbsp; get commits</summary>
 
-<img src="assets/git/cmd-pull.svg" alt="git pull: Fetches remote changes and merges them into your branch. Grabbing what everyone else posted, and merging it." width="100%"/>
+Fetches remote changes and merges them into your branch.
+
+> ≈ Grabbing what everyone else posted, and merging it.
+
+```bash
+git pull origin main
+```
+
+<sub>Tip: commit your work first.</sub>
 
 </details>
 
 <details><summary><code>git fetch</code> &nbsp;·&nbsp; download, don't merge</summary>
 
-<img src="assets/git/cmd-fetch.svg" alt="git fetch: Downloads remote updates without changing your files. Peeking at the group chat without opening files." width="100%"/>
+Downloads remote updates without changing your files.
+
+> ≈ Peeking at the group chat without opening files.
+
+```bash
+git fetch origin
+```
+
+<sub>Tip: safe, never edits files.</sub>
 
 </details>
 
 <details><summary><code>git remote</code> &nbsp;·&nbsp; link to a server</summary>
 
-<img src="assets/git/cmd-remote.svg" alt="git remote: Manages the server links (like origin) for your repo. Your contact list for servers." width="100%"/>
+Manages the server links (like origin) for your repo.
+
+> ≈ Your contact list for servers.
+
+```bash
+git remote add origin <url>
+```
+
+<sub>Tip: -v lists all remotes.</sub>
 
 </details>
 
@@ -241,37 +302,85 @@ An interactive, browser-local system design lab for exploring **load-balancing a
 
 <details><summary><code>git branch</code> &nbsp;·&nbsp; a new line of work</summary>
 
-<img src="assets/git/cmd-branch.svg" alt="git branch: Creates or lists branches: separate lines of work. A parallel universe for crazy ideas." width="100%"/>
+Creates or lists branches: separate lines of work.
+
+> ≈ A parallel universe for crazy ideas.
+
+```bash
+git branch feature/login
+```
+
+<sub>Tip: name it feature/login.</sub>
 
 </details>
 
 <details><summary><code>git switch</code> &nbsp;·&nbsp; move to a branch</summary>
 
-<img src="assets/git/cmd-switch.svg" alt="git switch: Moves you to another branch to work there. Walking through the door to another universe." width="100%"/>
+Moves you to another branch to work there.
+
+> ≈ Walking through the door to another universe.
+
+```bash
+git switch feature/login
+```
+
+<sub>Tip: -c creates + switches.</sub>
 
 </details>
 
 <details><summary><code>git merge</code> &nbsp;·&nbsp; join two lines of work</summary>
 
-<img src="assets/git/cmd-merge.svg" alt="git merge: Combines another branch's commits into your current one. Joining the universes. Same line edited twice = panic." width="100%"/>
+Combines another branch's commits into your current one.
+
+> ≈ Joining the universes. Same line edited twice = panic.
+
+```bash
+git merge feature/login
+```
+
+<sub>Conflict? Fix, add, commit.</sub>
 
 </details>
 
 <details><summary><code>git rebase</code> &nbsp;·&nbsp; replay on a new base</summary>
 
-<img src="assets/git/cmd-rebase.svg" alt="git rebase: Replays your commits on top of another base commit. Rewriting history so you started from the newest base." width="100%"/>
+Replays your commits on top of another base commit.
+
+> ≈ Rewriting history so you started from the newest base.
+
+```bash
+git rebase main
+```
+
+<sub>⚠️ never on shared branches!</sub>
 
 </details>
 
 <details><summary><code>git cherry-pick</code> &nbsp;·&nbsp; copy one commit</summary>
 
-<img src="assets/git/cmd-cherry-pick.svg" alt="git cherry-pick: Applies one chosen commit onto your current branch. Stealing one cherry from another branch." width="100%"/>
+Applies one chosen commit onto your current branch.
+
+> ≈ Stealing one cherry from another branch.
+
+```bash
+git cherry-pick a1b2c3d
+```
+
+<sub>Tip: needs the commit hash.</sub>
 
 </details>
 
 <details><summary><code>git tag</code> &nbsp;·&nbsp; mark a release</summary>
 
-<img src="assets/git/cmd-tag.svg" alt="git tag: Names a specific commit, usually a release like v1.0. A flag planted on a special moment." width="100%"/>
+Names a specific commit, usually a release like v1.0.
+
+> ≈ A flag planted on a special moment.
+
+```bash
+git tag v1.0
+```
+
+<sub>Tip: git push --tags shares it.</sub>
 
 </details>
 
@@ -279,13 +388,29 @@ An interactive, browser-local system design lab for exploring **load-balancing a
 
 <details><summary><code>git diff</code> &nbsp;·&nbsp; see the changes</summary>
 
-<img src="assets/git/cmd-diff.svg" alt="git diff: Shows line-by-line changes that aren't committed yet. Spot-the-difference game: red out, green in." width="100%"/>
+Shows line-by-line changes that aren't committed yet.
+
+> ≈ Spot-the-difference game: red out, green in.
+
+```bash
+git diff
+```
+
+<sub>Tip: --staged = staged only.</sub>
 
 </details>
 
 <details><summary><code>git log</code> &nbsp;·&nbsp; view history</summary>
 
-<img src="assets/git/cmd-log.svg" alt="git log: Lists past commits with author, date and message. The diary of your project. One entry per commit." width="100%"/>
+Lists past commits with author, date and message.
+
+> ≈ The diary of your project. One entry per commit.
+
+```bash
+git log --oneline
+```
+
+<sub>Tip: --oneline = short view.</sub>
 
 </details>
 
@@ -293,31 +418,61 @@ An interactive, browser-local system design lab for exploring **load-balancing a
 
 <details><summary><code>git stash</code> &nbsp;·&nbsp; shelve work for later</summary>
 
-<img src="assets/git/cmd-stash.svg" alt="git stash: Temporarily saves uncommitted changes and cleans your tree. Shoving mess in a drawer when a guest arrives." width="100%"/>
+Temporarily saves uncommitted changes and cleans your tree.
+
+> ≈ Shoving mess in a drawer when a guest arrives.
+
+```bash
+git stash push -m wip
+```
+
+<sub>Tip: git stash list shows all.</sub>
 
 </details>
 
 <details><summary><code>git restore</code> &nbsp;·&nbsp; discard changes</summary>
 
-<img src="assets/git/cmd-restore.svg" alt="git restore: Discards changes in a file, back to the last commit. &quot;Forget I touched this.&quot; Back to the last saved copy." width="100%"/>
+Discards changes in a file, back to the last commit.
+
+> ≈ "Forget I touched this." Back to the last saved copy.
+
+```bash
+git restore app.py
+```
+
+<sub>⚠️ unsaved changes are lost!</sub>
 
 </details>
 
 <details><summary><code>git reset</code> &nbsp;·&nbsp; move back in time</summary>
 
-<img src="assets/git/cmd-reset.svg" alt="git reset: Moves the branch pointer to an earlier commit. A time machine to an older commit." width="100%"/>
+Moves the branch pointer to an earlier commit.
+
+> ≈ A time machine to an older commit.
+
+```bash
+git reset --soft HEAD~1
+```
+
+<sub>⚠️ --hard deletes changes!</sub>
 
 </details>
 
 <details><summary><code>git revert</code> &nbsp;·&nbsp; undo with a new commit</summary>
 
-<img src="assets/git/cmd-revert.svg" alt="git revert: Creates a new commit that undoes an earlier commit. The polite undo: adds an &quot;oops&quot; commit." width="100%"/>
+Creates a new commit that undoes an earlier commit.
+
+> ≈ The polite undo: adds an "oops" commit.
+
+```bash
+git revert a1b2c3d
+```
+
+<sub>Tip: safe on shared branches.</sub>
 
 </details>
 
 </details>
-
-<p align="center"><strong><a href="https://staticnoise404.github.io/load-balancer-lab/git-guide/">▶ OPEN THE INTERACTIVE VERSION (real pause, play and speed buttons) →</a></strong></p>
 
 ---
 
